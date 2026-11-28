@@ -784,3 +784,85 @@ em { font-style: normal; }
 /* accordion answers: spacing as padding, not margin, so the animated height is the real final height (no end jump) */
 .details details p, .faq__list details p, .doc .faq__list details p { margin: 0 !important; padding: 0 0 20px; }
 .details details > :not(summary), .faq__list details > :not(summary) { margin-top: 0; margin-bottom: 0; }
+
+/* =====================================================================
+   Layout audit: balanced spacing above and below every block
+   Page rhythm: 72px (desktop) / 48px (phone) between the header or footer and the content
+   ===================================================================== */
+:root { --page-gap: 72px; --sec-gap: 110px; }
+@media (max-width: 760px) { :root { --page-gap: 48px; --sec-gap: 72px; } }
+
+/* footer sits on the bottom edge even on short pages; equal padding inside */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
+.ga-site-foot { margin-top: var(--page-gap); }
+.foot-inner { padding: 56px 0 56px; }
+@media (max-width: 760px) { .foot-inner { padding: 40px 0 40px; } }
+
+/* home hero: same space above and below the title (photo still about half visible on wide screens) */
+@media (min-width: 761px) {
+  .ga-hero { padding-top: calc(77px + var(--free) / 2); }
+  .ga-hero h1 { margin-bottom: calc(27px + var(--free) / 2); }
+}
+
+/* home: botanicals to divider line matches the line to the next ornament (phones) */
+@media (max-width: 760px) { .ga-garden { padding-bottom: 64px; } }
+
+/* home: FAQ gets equal space above and below; newsletter box sits evenly between FAQ and footer */
+.ga-faq { padding-bottom: var(--sec-gap); }
+.ga-news { margin-bottom: calc(var(--sec-gap) - var(--page-gap)); padding-bottom: var(--sec-gap); }
+.ga-news .news__status { margin: 14px 0 0; min-height: 0; }
+.ga-news .news__status:empty { display: none; }
+
+/* Shop All page: plain background; same space under the header and above the footer */
+.ga-shop--page { background: none !important; padding: var(--page-gap) 0 0 !important; }
+.ga-shop--page::before { margin-top: 0; }
+
+/* product page: last cards sit one page-gap above the footer */
+.pp-page { padding-bottom: 0 !important; }
+.pp-more { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+
+/* About: opening block centred between header and photos; question box balanced */
+.ga-ab__hero { padding: var(--page-gap) 0 var(--page-gap); }
+.ga-ab__cta { padding-top: 88px; padding-bottom: 88px; margin-bottom: 0; }
+@media (max-width: 760px) { .ga-ab__cta { padding-top: 64px; padding-bottom: 64px; } }
+
+/* information pages: header to title = last content to footer */
+.ga-docpage .doc-head { padding-top: var(--page-gap); }
+.ga-docpage .be-sec { padding-bottom: 0 !important; }
+.doc > :last-child, .doc > :last-child > :last-child, .doc ul:last-child li:last-child { margin-bottom: 0 !important; }
+.bp:last-child { padding-bottom: 0; }
+.bp-note { margin: var(--page-gap) auto 0; }
+.ga-docpage .be-more { padding-bottom: 0; }
+/* 404: message centred in the space between header and footer */
+.ga-404 { display: flex; flex-direction: column; justify-content: center; }
+.ga-404 .doc-head { padding-top: 0; }
+.ga-404 .be-more { padding-top: 0; }
+.ga-404 .be-sec { padding: var(--page-gap) 0 !important; }
+/* audit round 2 */
+@media (min-width: 761px) {
+  .ga-hero { padding-top: calc(46px + var(--free) / 2); }
+  .ga-hero h1 { margin-bottom: calc(58px + var(--free) / 2); }
+}
+@media (max-width: 760px) {
+  .ga-hero { padding-top: 44px; }
+  .ga-garden { padding-bottom: 43px; }
+  .ga-about { padding-bottom: var(--sec-gap); }
+}
+/* About: question box sits evenly between the columns above and the footer */
+.ga-ab__cta { margin-bottom: calc(var(--sec-gap) - var(--page-gap)); }
+/* 404: message centred between header and footer */
+.ga-404 .be-sec { padding: 0 !important; }
+.ga-404 { padding: var(--page-gap) 0; }
+body:has(.ga-404) .ga-site-foot { margin-top: 0; }
+.ga-404 .doc-head { padding-bottom: 32px; }
+@media (min-width: 761px) {
+  .ga-hero { padding-top: calc(52px + var(--free) / 2); }
+  .ga-hero h1 { margin-bottom: calc(52px + var(--free) / 2); }
+}
+@media (max-width: 760px) { .ga-hero { padding-top: 46px; } }
+/* phones: fifth botanical centred under the pair above; footer copyright centred */
+@media (max-width: 760px) {
+  .ga-herbs li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
+  .foot-bottom, .ga-site-foot .foot-brand { justify-content: center; text-align: center; width: 100%; }
+}
