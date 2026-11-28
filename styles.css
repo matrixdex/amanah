@@ -907,3 +907,22 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 /* home products: band start to motif matches Shop All to band end */
 #products.ga-sec { padding-top: 72px; }
 @media (max-width: 760px) { #products.ga-sec { padding-top: 54px; } }
+
+/* ===== Home hero: title, then the Shop All call to action, then the photo ===== */
+.ga-hero__cta { display: inline-block; }
+@media (min-width: 761px) {
+  .ga-hero {
+    --free: max(0px, calc(100svh - 72px - 2 * var(--fs) - var(--hh) / 2 - 144px - 87px));
+    padding-top: calc(52px + var(--free) / 2) !important;
+    padding-bottom: 72px !important;
+  }
+  .ga-hero h1 { margin-bottom: 32px !important; }
+  .ga-hero__cta { margin-bottom: calc(52px + var(--free) / 2); }
+  .ga-circle { margin-bottom: 0 !important; }
+}
+@media (max-width: 760px) {
+  .ga-hero { padding-top: 46px !important; padding-bottom: 44px !important; }
+  .ga-hero h1 { margin-bottom: 24px !important; }
+  .ga-hero__cta { margin-bottom: 46px; }
+  .ga-circle { margin-bottom: 0 !important; }
+}
