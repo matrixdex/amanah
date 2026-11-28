@@ -1064,3 +1064,12 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
   .ga-hero .ga-hero__cta { margin-bottom: 14px !important; }
   .ga-hero .ga-hero__note { order: 4; }
 }
+/* the shipping note sits halfway between Shop All and the photo (wide screens) or the flowers (phones) */
+@media (min-width: 761px) {
+  .ga-hero .ga-hero__cta { margin-bottom: calc((14px + (136px + var(--free)) / 3) / 2) !important; }
+  .ga-hero__note { margin-bottom: calc((14px + (136px + var(--free)) / 3) / 2); }
+}
+@media (max-width: 760px) {
+  .ga-hero .ga-hero__cta { margin-bottom: 39px !important; }
+  .ga-hero { padding-bottom: 19px !important; }
+}
