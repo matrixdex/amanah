@@ -129,6 +129,7 @@ export function shopEmail(o, site) {
   const body = `
         ${h1(`New order <span style="white-space:nowrap;">${esc(o.number)}</span>`)}
         ${p(`${esc(o.date)}${o.livemode ? "" : ` &middot; <strong style="color:#b4541a;">Test order, no real payment</strong>`}`, "margin-bottom:24px;")}
+        ${o.shippingWarning ? p(`<strong style="color:#b4541a;">Check shipping:</strong> ${esc(o.shippingWarning)}`, "margin-bottom:24px;") : ""}
         ${itemsTable(o)}
         ${label("Ship to")}
         ${p(o.address.map(esc).join("<br>"), "margin:0;")}
@@ -140,6 +141,7 @@ export function shopEmail(o, site) {
   const text = [
     `New order ${o.number}${o.livemode ? "" : " (TEST, no real payment)"}`,
     o.date,
+    ...(o.shippingWarning ? ["", `CHECK SHIPPING: ${o.shippingWarning}`] : []),
     "",
     ...o.items.map((i) => `${i.name} x ${i.quantity}: ${i.total}`),
     "",

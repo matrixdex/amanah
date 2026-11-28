@@ -8,11 +8,9 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-/* Delivery zones come from products.json: the customer picks one in the cart, and checkout only accepts addresses there. */
+/* Delivery zones come from products.json. Shipping is worked out from the country entered at checkout. */
 let ZONES = [{ id: "uk", label: "United Kingdom", countries: ["GB"], rate: 0 }];
-const ZONE_KEY = "amanah-zone";
-let ZONE = (() => { try { return localStorage.getItem(ZONE_KEY) || "uk"; } catch (e) { return "uk"; } })();
-const zone = () => ZONES.find((z) => z.id === ZONE) || ZONES[0];
+const zoneFor = (country) => ZONES.find((z) => z.countries.includes(country)) || null;
 let PRODUCTS = [], CATS = { all: "All" }, CURRENCY = "£";
 const CART_KEY = "amanah-cart";
 const fmt = (n) => CURRENCY + n.toFixed(2);
@@ -214,18 +212,10 @@ function boot() {
     const items = cartItems(), sub = subtotal();
     $$("[data-cart-count]").forEach((el) => (el.textContent = items.reduce((s, i) => s + i.q, 0)));
     $$("[data-cart-count]").forEach((el) => el.classList.toggle("is-empty", !items.length));
-    /* "Delivering to" and Shipping & Delivery sit above the subtotal, and the subtotal includes shipping. */
-    if (!$("#zoneRow") && $("#shipRow")) {
-      $("#shipRow").insertAdjacentHTML("beforebegin", `<label class="drawer__row drawer__zone" id="zoneRow"><span>Delivering to</span>
-        <select id="zoneSelect">${ZONES.map((z) => `<option value="${z.id}">${esc(z.label)}</option>`).join("")}</select></label>`);
-      $("#zoneSelect").addEventListener("change", (e) => { ZONE = e.target.value; try { localStorage.setItem(ZONE_KEY, ZONE); } catch (err) {} renderCart(); });
-    }
-    if ($("#zoneSelect")) $("#zoneSelect").value = zone().id;
-    if ($("#zoneRow")) $("#zoneRow").hidden = !items.length;
-    const ship = !items.length ? 0 : zone().rate;
+    /* Shipping depends on the delivery address, so the cart only says it is worked out at checkout. */
     $("#shipRow").hidden = !items.length;
-    $("#shipText").textContent = ship ? fmt(ship) : "Free";
-    $("#subtotal").textContent = fmt(sub + ship);
+    $("#shipText").textContent = "Calculated at checkout";
+    $("#subtotal").textContent = fmt(sub);
     $("#checkoutBtn").disabled = !items.length;
     $("#cartBody").innerHTML = items.length ? items.map(({ p, q }) => `
       <div class="line" data-id="${p.id}">
@@ -312,7 +302,7 @@ function boot() {
   })();
   async function openCheckout() {
     const items = cartItems(); if (!items.length) return;
-    const sub = subtotal(), z = zone();
+    const sub = subtotal();
     openModal(`
       <div class="checkout">
         <div class="checkout__pay">
@@ -323,8 +313,8 @@ function boot() {
         <aside class="summary">
           <h3>Summary</h3>
           ${items.map(({ p, q }) => `<div class="summary__line"><span>${esc(p.name)} × ${q}</span><span>${fmt(p.price * q)}</span></div>`).join("")}
-          <div class="summary__line"><span>Shipping &amp; Delivery (${esc(z.label)})</span><span>${z.rate ? fmt(z.rate) : "Free"}</span></div>
-          <div class="summary__line summary__total"><span>Total</span><span>${fmt(sub + z.rate)}</span></div>
+          <div class="summary__line"><span id="coShipLabel">Shipping &amp; Delivery</span><span id="coShip">Enter your address</span></div>
+          <div class="summary__line summary__total"><span>Total</span><span id="coTotal">${fmt(sub)}</span></div>
         </aside>
       </div>`);
     const showError = (msg) => { const e = $("#coError"); if (e) e.textContent = msg; const l = $(".checkout__loading"); if (l) l.remove(); };
@@ -334,7 +324,7 @@ function boot() {
       const startSession = () => fetch("/api/create-checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ zone: z.id, items: items.map(({ p, q }) => ({ id: p.id, quantity: q })) })
+        body: JSON.stringify({ items: items.map(({ p, q }) => ({ id: p.id, quantity: q })) })
       }).then(async (r) => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }))
         .catch(() => ({ ok: false, status: 0, data: {} }));
       let res = await startSession();
@@ -348,21 +338,66 @@ function boot() {
         clientSecret: Promise.resolve(data.client_secret),
         appearance: STRIPE_APPEARANCE,
         fonts: [{ cssSrc: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" }],
-        /* A zone with one country (the UK) starts the address there; for the EU, Stripe picks a country the customer can change. */
-        ...(z.countries.length === 1 ? { defaultValues: { shippingAddress: { name: "", address: { country: z.countries[0], line1: "", line2: "", city: "", postal_code: "", state: "" } } } } : {})
+        /* Start the address on the United Kingdom; the customer can pick any EU country instead. */
+        defaultValues: { shippingAddress: { name: "", address: { country: "GB", line1: "", line2: "", city: "", postal_code: "", state: "" } } }
       });
       if (!$("#checkout-form")) return;                       /* the checkout was closed while loading */
       $("#checkout-form").innerHTML = "";
       const form = checkout.createForm({ layout: "expanded" });
+      const sessionId = data.client_secret.split("_secret_")[0];
+
+      /* Shipping follows the delivery country: whenever it changes, the server sets that country's rate on the session. */
+      let actions = null, formCountry = "", appliedCountry = "", applying = null;
+      const showShipping = (country) => {
+        const z = zoneFor(country);
+        if (!z || !$("#coShip")) return;
+        $("#coShipLabel").textContent = `Shipping & Delivery (${z.label})`;
+        $("#coShip").textContent = z.rate ? fmt(z.rate) : "Free";
+        $("#coTotal").textContent = fmt(sub + z.rate);
+      };
+      const applyCountry = (country) => {
+        const run = () => actions.runServerUpdate(() => fetch("/api/shipping-options", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: sessionId, country })
+        }).then(async (r) => {
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(d.error || "We could not work out shipping for this address. Please try again.");
+          return d;
+        }));
+        applying = (applying || Promise.resolve()).catch(() => {}).then(run).then(() => {
+          appliedCountry = country;
+          if (country === formCountry) { showShipping(country); showError(""); }
+        }, (err) => {
+          if (country === formCountry) showError(err.message || "We could not work out shipping for this address. Please try again.");
+          throw err;
+        });
+        return applying;
+      };
+      form.on("change", (e) => {
+        const country = e && e.value && e.value.shippingAddress && e.value.shippingAddress.address && e.value.shippingAddress.address.country;
+        if (!country || country === formCountry) return;
+        formCountry = country;
+        if ($("#coShip")) { $("#coShipLabel").textContent = "Shipping & Delivery"; $("#coShip").textContent = "Calculating…"; }
+        if (actions) applyCountry(country).catch(() => {});
+      });
+
       form.mount("#checkout-form");
       const loadActionsResult = await checkout.loadActions();
       if (loadActionsResult.type !== "success") {
         console.error("Stripe loadActions error:", loadActionsResult.error);
         throw new Error((loadActionsResult.error && loadActionsResult.error.message) || "The payment form could not be started. Please try again.");
       }
+      actions = loadActionsResult.actions;
+      if (formCountry) applyCountry(formCountry).catch(() => {});
       form.on("confirm", async (event) => {
         showError("");
         try {
+          /* Never take payment before the shipping for the entered country is on the session. */
+          if (formCountry && appliedCountry !== formCountry) {
+            if (applying) await applying.catch(() => {});
+            if (appliedCountry !== formCountry) await applyCountry(formCountry);
+          }
           /* Cards finish here without leaving the page; methods that need a redirect come back via return_url. */
           const result = await loadActionsResult.actions.confirm({ formConfirmEvent: event, redirect: "if_required" });
           if (result && result.type === "error") { showError(result.error.message); return; }

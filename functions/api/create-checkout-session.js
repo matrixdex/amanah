@@ -31,8 +31,10 @@ export async function onRequestPost({ request, env }) {
 
   let body = {};
   try { body = await request.json(); } catch (e) {}
-  // The delivery zone chosen in the cart decides which countries the address form accepts and the shipping charge.
-  const zone = zones.find((z) => z.id === body.zone) || zones[0];
+  // Every zone's countries are accepted. The session starts on the first zone's rate (UK, where the address form starts);
+  // /api/shipping-options sets the right rate as soon as the customer's country is known.
+  const allowedCountries = [...new Set(zones.flatMap((z) => z.countries))];
+  const zone = zones[0];
   const shippingPence = Math.round(Number(zone.rate || 0) * 100);
   const quantities = {};
   for (const item of Array.isArray(body.items) ? body.items : []) {
@@ -66,8 +68,8 @@ export async function onRequestPost({ request, env }) {
     automatic_tax: { enabled: false },
     submit_type: "auto",
     integration_identifier: "custom_embedded_web_0001",
-    // Delivery: address collected in the form; countries and rate come from the chosen zone in products.json.
-    shipping_address_collection: { allowed_countries: zone.countries },
+    // Delivery: address collected in the form; countries and rates come from shipping.zones in products.json.
+    shipping_address_collection: { allowed_countries: allowedCountries },
     shipping_options: [{
       shipping_rate_data: {
         type: "fixed_amount",

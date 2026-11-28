@@ -1050,8 +1050,3 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .bp:first-child { padding-top: 0 !important; }
 .bp:last-child { padding-bottom: 0 !important; }
 
-/* ===== Cart: delivery zone ===== */
-.drawer__zone { align-items: center; }
-.drawer__zone select { font: inherit; font-size: 16px; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 30px 6px 14px; cursor: pointer;
-  -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2322362a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 14px; }
-.drawer__zone select:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }

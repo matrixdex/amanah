@@ -59,6 +59,7 @@ async function fulfil(stripe, env, session, origin) {
   }
   const items = await stripe.checkout.sessions.listLineItems(session.id, { limit: 100 });
   const order = orderSummary(session, items.data);
+  order.shippingWarning = await shippingCheck(env, session, origin);
   const site = env.SITE_URL || origin;
   const shopTo = env.ORDER_NOTIFY_EMAIL || senderAddress(env);
   const send = await getMailer(env);
@@ -75,4 +76,23 @@ async function fulfil(stripe, env, session, origin) {
   }
   console.log("Order emails sent:", order.number, session.id);
   // TODO: store the order (Cloudflare D1) and create the Sendcloud label here.
+}
+
+// The rate is set in the browser's checkout flow, so double-check it against the address actually entered.
+// Returns a note for the shop email if the charge does not match the address's zone, otherwise "".
+async function shippingCheck(env, session, origin) {
+  try {
+    const country = session.collected_information?.shipping_details?.address?.country || session.shipping_details?.address?.country;
+    if (!country) return "";
+    const res = await env.ASSETS.fetch(new URL("/products.json", origin));
+    const db = await res.json();
+    const zone = (db.shipping?.zones || []).find((z) => z.countries.includes(country));
+    const charged = session.total_details?.amount_shipping ?? 0;
+    const expected = zone ? Math.round(Number(zone.rate || 0) * 100) : null;
+    if (expected === null) return `The delivery address is in ${country}, which is not in any delivery zone.`;
+    if (charged !== expected) return `Shipping charged was ${(charged / 100).toFixed(2)} but an address in ${country} should be charged ${(expected / 100).toFixed(2)}.`;
+  } catch (e) {
+    console.error("Shipping check failed:", e.message);
+  }
+  return "";
 }
