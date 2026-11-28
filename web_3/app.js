@@ -1,4 +1,4 @@
-/* Amanah Health Products, Gallery · Mughal garden (web_3) storefront logic.
+/* Amanah Health Products, Gallery (web_3) storefront logic.
    Products come from products.json (the product database); their images live in assets/products/.
    products.json is loaded with fetch(), so open the site through a web server (not file://). */
 
@@ -8,7 +8,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-let PRODUCTS = [], CATS = { all: "All" }, FREE_SHIP = 60, SHIPPING = 5, CURRENCY = "£";
+let SHIPS_TO = ["GB"];
+let PRODUCTS = [], CATS = { all: "All" }, FREE_SHIP = null, SHIPPING = 10, CURRENCY = "£";
 const CART_KEY = "amanah-cart";
 const fmt = (n) => CURRENCY + n.toFixed(2);
 const byId = (id) => PRODUCTS.find((p) => p.id === id);
@@ -142,7 +143,7 @@ function boot() {
   }));
 
   /* ---------- Hero ---------- */
-  if ($("#heroArt")) $("#heroArt").innerHTML = '<img src="assets/hero.jpg" alt="The Amanah Health Products range: Overnight Breakfast Muesli, Detox Powder, Joint Support Oil, Bowel Ease Concept and TGF Powder" width="1600" height="900" />';
+  if ($("#heroArt")) $("#heroArt").innerHTML = '<img src="assets/hero.jpg" alt="The Amanah Health Products range: Overnight Breakfast Muesli, Detox Powder, Joint Support Oil, Bowel Ease Concept, and TGF Powder" width="1600" height="900" />';
 
   /* ---------- Drawer ---------- */
   const drawer = $("#drawer"), overlay = $("#overlay");
@@ -207,15 +208,16 @@ function boot() {
   function renderCart() {
     const items = cartItems(), sub = subtotal();
     $$("[data-cart-count]").forEach((el) => (el.textContent = items.reduce((s, i) => s + i.q, 0)));
-    $("#subtotal").textContent = fmt(sub);
+    /* Shipping & Delivery sits on its own row above the subtotal, and the subtotal includes it. */
+    const ship = !items.length ? 0 : (FREE_SHIP != null && sub >= FREE_SHIP ? 0 : SHIPPING);
+    $("#shipRow").hidden = !items.length;
+    $("#shipText").textContent = ship ? fmt(ship) : "Free";
+    $("#subtotal").textContent = fmt(sub + ship);
     $("#checkoutBtn").disabled = !items.length;
-    const left = FREE_SHIP - sub;
-    $("#shipText").textContent = !items.length ? `Free shipping over ${fmt(FREE_SHIP)}.`
-      : left > 0 ? `${fmt(left)} until free shipping.` : "Free shipping applied.";
     $("#cartBody").innerHTML = items.length ? items.map(({ p, q }) => `
       <div class="line" data-id="${p.id}">
         <div class="line__img">${art(p)}</div>
-        <div><h3>${esc(p.name)}</h3><p>${esc(p.sub)}</p>
+        <div><h3>${esc(p.name)}</h3>
           <div class="qty"><button data-qty="-1" aria-label="Decrease quantity">−</button><span>${q}</span><button data-qty="1" aria-label="Increase quantity">+</button></div>
         </div>
         <div class="line__end"><span>${fmt(p.price * q)}</span><button class="text-btn" data-remove>Remove</button></div>
@@ -243,6 +245,7 @@ function boot() {
     $(".modal__close").focus();
   }
   function closeModal() {
+    $(".modal__panel").classList.remove("is-confirm");
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     if (!drawer.classList.contains("is-open")) document.body.classList.remove("lock");
@@ -258,45 +261,107 @@ function boot() {
 
   function openProduct(id) { location.href = "product.html?id=" + encodeURIComponent(id); }
 
-  function openCheckout() {
+  /* ---------- Checkout: Stripe embedded payment form ---------- */
+  const STRIPE_APPEARANCE = {
+    theme: "flat",
+    labels: "auto",
+    inputs: "condensed",
+    variables: {
+      borderRadius: "4px",
+      colorBackground: "#ffffff",
+      colorDanger: "#df1b41",
+      colorPrimary: "#0570de",
+      colorSuccess: "#00c853",
+      colorText: "#30313d",
+      fontFamily: "Geist, system-ui, sans-serif",
+      fontSizeBase: "16px",
+      spacingUnit: "4px"
+    }
+  };
+  function orderComplete() {
+    cart = {}; saveCart(); renderCart();
+    openModal(`<div class="confirm"><h2>Thank you.</h2><p>Your order has been received. A receipt is on its way to your email.</p><button class="btn" id="confirmDone">Close</button></div>`);
+    $(".modal__panel").classList.add("is-confirm");     /* one Close button only: hide the corner one */
+    $("#confirmDone").addEventListener("click", closeModal);
+  }
+  /* Back from a payment method that redirected: check the session's status before confirming the order. */
+  (async () => {
+    const params = new URLSearchParams(location.search);
+    const sessionId = params.get("session_id");
+    if (params.get("checkout") !== "complete" || !sessionId) return;
+    history.replaceState(null, "", location.pathname + location.hash);
+    try {
+      const res = await fetch("/api/session-status?session_id=" + encodeURIComponent(sessionId));
+      const data = await res.json();
+      if (data.status === "complete") orderComplete();
+      else toast("Your payment was not completed.");
+    } catch (e) { toast("We could not confirm your payment. Please check your email for a receipt."); }
+  })();
+  async function openCheckout() {
     const items = cartItems(); if (!items.length) return;
-    const sub = subtotal(), ship = sub >= FREE_SHIP ? 0 : SHIPPING;
+    const sub = subtotal();
     openModal(`
       <div class="checkout">
-        <form id="coForm" novalidate>
+        <div class="checkout__pay">
           <h2>Checkout</h2>
-          <div class="field-row">
-            <label class="field">First name<input name="first" required autocomplete="given-name" /></label>
-            <label class="field">Last name<input name="last" required autocomplete="family-name" /></label>
-          </div>
-          <label class="field">Email<input name="email" type="email" required autocomplete="email" /></label>
-          <label class="field">Address<input name="address" required autocomplete="street-address" /></label>
-          <div class="field-row">
-            <label class="field">City<input name="city" required autocomplete="address-level2" /></label>
-            <label class="field">Postal code<input name="zip" required autocomplete="postal-code" /></label>
-          </div>
+          <div id="checkout-form" class="checkout__form"><p class="checkout__loading">Loading secure payment form…</p></div>
           <p class="form-error" id="coError" role="alert"></p>
-          <button class="btn" type="submit">Place order</button>
-        </form>
+        </div>
         <aside class="summary">
           <h3>Summary</h3>
           ${items.map(({ p, q }) => `<div class="summary__line"><span>${esc(p.name)} × ${q}</span><span>${fmt(p.price * q)}</span></div>`).join("")}
-          <div class="summary__line"><span>Shipping</span><span>${ship ? fmt(ship) : "Free"}</span></div>
-          <div class="summary__line summary__total"><span>Total</span><span>${fmt(sub + ship)}</span></div>
+          <div class="summary__line"><span>Shipping &amp; Delivery</span><span>${fmt(SHIPPING)}</span></div>
+          <div class="summary__line summary__total"><span>Total</span><span>${fmt(sub + SHIPPING)}</span></div>
         </aside>
       </div>`);
-    $("#coForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const form = e.target;
-      let ok = true;
-      $$("input", form).forEach((i) => { const v = i.checkValidity() && i.value.trim(); i.classList.toggle("invalid", !v); if (!v) ok = false; });
-      if (!ok) { $("#coError").textContent = "Please complete every field."; return; }
-      const order = "AH-" + Math.floor(10000 + Math.random() * 90000);
-      const name = form.first.value.trim();
-      cart = {}; saveCart(); renderCart();
-      modalContent.innerHTML = `<div class="confirm"><h2>Thank you, ${esc(name)}.</h2><p>Your order ${order} has been received.</p><button class="btn" id="confirmDone">Continue</button></div>`;
-      $("#confirmDone").addEventListener("click", closeModal);
-    });
+    const showError = (msg) => { const e = $("#coError"); if (e) e.textContent = msg; const l = $(".checkout__loading"); if (l) l.remove(); };
+    if (typeof Stripe !== "function") { showError("The payment form could not load. Please check your connection and try again."); return; }
+    try {
+      /* Create the session; retry once after a short pause if the server is briefly unavailable (e.g. mid-deploy). */
+      const startSession = () => fetch("/api/create-checkout-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: items.map(({ p, q }) => ({ id: p.id, quantity: q })) })
+      }).then(async (r) => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }))
+        .catch(() => ({ ok: false, status: 0, data: {} }));
+      let res = await startSession();
+      if (!res.ok && res.status !== 400) { await new Promise((r) => setTimeout(r, 1200)); res = await startSession(); }
+      const data = res.data;
+      if (!res.ok || !data.client_secret || !data.publishable_key) {
+        throw new Error(data.error || (res.status === 0 ? "We could not reach our checkout. Please check your connection and try again." : `Checkout could not be started (error ${res.status}). Please try again.`));
+      }
+      const stripe = Stripe(data.publishable_key);
+      const checkout = stripe.initCheckoutFormSdk({
+        clientSecret: Promise.resolve(data.client_secret),
+        appearance: STRIPE_APPEARANCE,
+        fonts: [{ cssSrc: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" }],
+        /* We only deliver to the UK: start the shipping address on the United Kingdom, whatever country the visitor is in. */
+        defaultValues: { shippingAddress: { name: "", address: { country: SHIPS_TO[0] || "GB", line1: "", line2: "", city: "", postal_code: "", state: "" } } }
+      });
+      if (!$("#checkout-form")) return;                       /* the checkout was closed while loading */
+      $("#checkout-form").innerHTML = "";
+      const form = checkout.createForm({ layout: "expanded" });
+      form.mount("#checkout-form");
+      const loadActionsResult = await checkout.loadActions();
+      if (loadActionsResult.type !== "success") {
+        console.error("Stripe loadActions error:", loadActionsResult.error);
+        throw new Error((loadActionsResult.error && loadActionsResult.error.message) || "The payment form could not be started. Please try again.");
+      }
+      form.on("confirm", async (event) => {
+        showError("");
+        try {
+          /* Cards finish here without leaving the page; methods that need a redirect come back via return_url. */
+          const result = await loadActionsResult.actions.confirm({ formConfirmEvent: event, redirect: "if_required" });
+          if (result && result.type === "error") { showError(result.error.message); return; }
+          orderComplete();
+        } catch (error) {
+          console.error("Payment confirmation error:", error);
+          showError(error && error.message ? error.message : "Your payment could not be completed. Please try again.");
+        }
+      });
+    } catch (err) {
+      showError(err.message);
+    }
   }
 
   /* ---------- Toast, nav, newsletter ---------- */
@@ -336,7 +401,7 @@ function boot() {
     const host = $("#product"); if (!host) return;
     const p = byId(new URLSearchParams(location.search).get("id"));
     if (!p) {
-      host.innerHTML = '<div class="pp-missing"><h1>Product not found</h1><a class="btn" href="shop.html">Shop all</a></div>';
+      host.innerHTML = '<div class="pp-missing"><h1>Product not found</h1><a class="btn" href="shop.html">Shop All</a></div>';
       return;
     }
     document.title = `${p.name} - Amanah Health Products`;
@@ -360,7 +425,7 @@ function boot() {
             <div class="qty"><button data-q="-1" aria-label="Decrease quantity">−</button><span id="pdpQty">1</span><button data-q="1" aria-label="Increase quantity">+</button></div>
             <button class="btn" id="pdpAdd">Add to cart</button>
           </div>
-          <div class="benefits"><h2>Health benefits</h2><ul>${(p.benefits || []).map((b) => `<li><strong>${esc(b.title)}</strong><span>${esc(b.text)}</span></li>`).join("")}</ul></div>
+          <div class="benefits" aria-label="Health benefits"><ul>${(p.benefits || []).map((b) => `<li><strong>${esc(b.title)}</strong><span>${esc(b.text)}</span></li>`).join("")}</ul></div>
           <div class="details">${details.map(([k, v]) => `<details><summary>${k}</summary><p>${esc(v)}</p></details>`).join("")}</div>
         </div>
       </div>`;
@@ -372,9 +437,20 @@ function boot() {
     const others = PRODUCTS.filter((o) => o.id !== p.id);
     if (others.length) { $("#more").hidden = false; renderGrid($("#moreGrid"), others); }
   }
-  renderGrid();
-  renderProductPage();
-  renderCart();
+  /* ---------- Health Benefits page ---------- */
+  function renderBenefitsPage() {
+    const host = $("#benefitsList"); if (!host) return;
+    host.innerHTML = PRODUCTS.filter((p) => p.available !== false).map((p) => `
+      <article class="bp" id="${esc(p.id)}">
+        <a class="bp__media" href="product.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(p.name)}">${art(p)}</a>
+        <div class="bp__body">
+          <h2>${esc(p.name)}</h2>
+          <div class="benefits"><ul>${(p.benefits || []).map((b) => `<li><strong>${esc(b.title)}</strong><span>${esc(b.text)}</span></li>`).join("")}</ul></div>
+          <a class="be-btn bp__btn" href="product.html?id=${encodeURIComponent(p.id)}">View Product</a>
+        </div>
+      </article>`).join("");
+  }
+
 
   /* ---------- Carousel arrows ---------- */
   document.querySelectorAll("[data-scroll]").forEach((b) => b.addEventListener("click", () => {
@@ -382,13 +458,47 @@ function boot() {
     const step = card ? card.getBoundingClientRect().width + 24 : 320;
     track.scrollBy({ left: step * Number(b.dataset.scroll), behavior: "smooth" });
   }));
+
+  renderGrid();
+  renderProductPage();
+  renderBenefitsPage();
+  renderCart();
 }
+
+/* ---------- Accordions (product details, FAQs): smooth open and close ---------- */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  document.addEventListener("click", (e) => {
+    const summary = e.target.closest("details > summary");
+    if (!summary || reduce.matches || !summary.parentElement.animate) return;
+    const d = summary.parentElement;
+    e.preventDefault();
+    if (d._anim) d._anim.cancel();
+    const start = d.offsetHeight;
+    const opening = !d.open || d._closing;
+    d._closing = !opening;
+    if (opening) d.open = true;
+    const end = opening ? d.scrollHeight : summary.offsetHeight + (parseFloat(getComputedStyle(d).borderTopWidth) || 0) + (parseFloat(getComputedStyle(d).borderBottomWidth) || 0);
+    d.style.overflow = "hidden";
+    const content = [...d.children].filter((c) => c !== summary);
+    content.forEach((c) => c.animate({ opacity: opening ? [0, 1] : [1, 0] }, { duration: 260, easing: "ease-out", fill: "both" }));
+    d._anim = d.animate({ height: [`${start}px`, `${end}px`] }, { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    d._anim.onfinish = () => {
+      if (!opening) d.open = false;
+      d._closing = false;
+      d.style.overflow = ""; d._anim = null;
+      content.forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
+    };
+    d._anim.oncancel = () => { d.style.overflow = ""; };
+  });
+})();
 
 fetch("products.json")
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((db) => {
     CURRENCY = db.currencySymbol || "£";
-    FREE_SHIP = db.freeShippingOver ?? FREE_SHIP;
+    FREE_SHIP = db.freeShippingOver ?? null;
+    if (Array.isArray(db.shipsTo) && db.shipsTo.length) SHIPS_TO = db.shipsTo;
     SHIPPING = db.shippingFlat ?? SHIPPING;
     db.categories.forEach((c) => { CATS[c.id] = c.name; });
     PRODUCTS = db.products.map((p) => ({ ...p, sub: p.subtitle, cat: p.category, desc: p.description }));
