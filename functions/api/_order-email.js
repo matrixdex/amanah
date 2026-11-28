@@ -14,7 +14,9 @@ function money(pence, currency) {
 
 function addressLines(details) {
   const a = (details && details.address) || {};
-  return [details && details.name, a.line1, a.line2, a.city, a.state, a.postal_code, a.country === "GB" ? "United Kingdom" : a.country].filter(Boolean);
+  let country = a.country;
+  try { country = new Intl.DisplayNames(["en-GB"], { type: "region" }).of(a.country) || a.country; } catch (e) {}
+  return [details && details.name, a.line1, a.line2, a.city, a.state, a.postal_code, country].filter(Boolean);
 }
 
 // Everything both emails need, taken from the Checkout Session and its line items.

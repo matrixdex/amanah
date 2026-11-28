@@ -26,12 +26,14 @@ export async function onRequestPost({ request, env }) {
   }
   const products = Object.fromEntries((db.products || []).filter((p) => p.available !== false).map((p) => [p.id, p]));
   const currency = String(db.currency || "GBP").toLowerCase();
-  const shippingPence = Math.round(Number(db.shippingFlat ?? 10) * 100);
-  const shipsTo = Array.isArray(db.shipsTo) && db.shipsTo.length ? db.shipsTo : ["GB"];
+  const zones = Array.isArray(db.shipping?.zones) && db.shipping.zones.length ? db.shipping.zones : [{ id: "uk", label: "United Kingdom", countries: ["GB"], rate: 0 }];
   const origin = new URL(request.url).origin;
 
   let body = {};
   try { body = await request.json(); } catch (e) {}
+  // The delivery zone chosen in the cart decides which countries the address form accepts and the shipping charge.
+  const zone = zones.find((z) => z.id === body.zone) || zones[0];
+  const shippingPence = Math.round(Number(zone.rate || 0) * 100);
   const quantities = {};
   for (const item of Array.isArray(body.items) ? body.items : []) {
     if (!item || !products[item.id]) continue;
@@ -58,18 +60,18 @@ export async function onRequestPost({ request, env }) {
     mode,
     line_items,
     client_reference_id: orderNumber,
-    metadata: { order_number: orderNumber },
+    metadata: { order_number: orderNumber, delivery_zone: zone.id },
     billing_address_collection: "auto",
     phone_number_collection: { enabled: false },
     automatic_tax: { enabled: false },
     submit_type: "auto",
     integration_identifier: "custom_embedded_web_0001",
-    // Delivery: address collected in the form; countries and flat rate come from products.json.
-    shipping_address_collection: { allowed_countries: shipsTo },
+    // Delivery: address collected in the form; countries and rate come from the chosen zone in products.json.
+    shipping_address_collection: { allowed_countries: zone.countries },
     shipping_options: [{
       shipping_rate_data: {
         type: "fixed_amount",
-        display_name: "Shipping & Delivery",
+        display_name: `Shipping & Delivery (${zone.label})`,
         fixed_amount: { amount: shippingPence, currency },
       },
     }],

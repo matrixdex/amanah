@@ -8,8 +8,12 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-let SHIPS_TO = ["GB"];
-let PRODUCTS = [], CATS = { all: "All" }, FREE_SHIP = null, SHIPPING = 10, CURRENCY = "£";
+/* Delivery zones come from products.json: the customer picks one in the cart, and checkout only accepts addresses there. */
+let ZONES = [{ id: "uk", label: "United Kingdom", countries: ["GB"], rate: 0 }];
+const ZONE_KEY = "amanah-zone";
+let ZONE = (() => { try { return localStorage.getItem(ZONE_KEY) || "uk"; } catch (e) { return "uk"; } })();
+const zone = () => ZONES.find((z) => z.id === ZONE) || ZONES[0];
+let PRODUCTS = [], CATS = { all: "All" }, CURRENCY = "£";
 const CART_KEY = "amanah-cart";
 const fmt = (n) => CURRENCY + n.toFixed(2);
 const byId = (id) => PRODUCTS.find((p) => p.id === id);
@@ -210,8 +214,15 @@ function boot() {
     const items = cartItems(), sub = subtotal();
     $$("[data-cart-count]").forEach((el) => (el.textContent = items.reduce((s, i) => s + i.q, 0)));
     $$("[data-cart-count]").forEach((el) => el.classList.toggle("is-empty", !items.length));
-    /* Shipping & Delivery sits on its own row above the subtotal, and the subtotal includes it. */
-    const ship = !items.length ? 0 : (FREE_SHIP != null && sub >= FREE_SHIP ? 0 : SHIPPING);
+    /* "Delivering to" and Shipping & Delivery sit above the subtotal, and the subtotal includes shipping. */
+    if (!$("#zoneRow") && $("#shipRow")) {
+      $("#shipRow").insertAdjacentHTML("beforebegin", `<label class="drawer__row drawer__zone" id="zoneRow"><span>Delivering to</span>
+        <select id="zoneSelect">${ZONES.map((z) => `<option value="${z.id}">${esc(z.label)}</option>`).join("")}</select></label>`);
+      $("#zoneSelect").addEventListener("change", (e) => { ZONE = e.target.value; try { localStorage.setItem(ZONE_KEY, ZONE); } catch (err) {} renderCart(); });
+    }
+    if ($("#zoneSelect")) $("#zoneSelect").value = zone().id;
+    if ($("#zoneRow")) $("#zoneRow").hidden = !items.length;
+    const ship = !items.length ? 0 : zone().rate;
     $("#shipRow").hidden = !items.length;
     $("#shipText").textContent = ship ? fmt(ship) : "Free";
     $("#subtotal").textContent = fmt(sub + ship);
@@ -301,7 +312,7 @@ function boot() {
   })();
   async function openCheckout() {
     const items = cartItems(); if (!items.length) return;
-    const sub = subtotal();
+    const sub = subtotal(), z = zone();
     openModal(`
       <div class="checkout">
         <div class="checkout__pay">
@@ -312,8 +323,8 @@ function boot() {
         <aside class="summary">
           <h3>Summary</h3>
           ${items.map(({ p, q }) => `<div class="summary__line"><span>${esc(p.name)} × ${q}</span><span>${fmt(p.price * q)}</span></div>`).join("")}
-          <div class="summary__line"><span>Shipping &amp; Delivery</span><span>${fmt(SHIPPING)}</span></div>
-          <div class="summary__line summary__total"><span>Total</span><span>${fmt(sub + SHIPPING)}</span></div>
+          <div class="summary__line"><span>Shipping &amp; Delivery (${esc(z.label)})</span><span>${z.rate ? fmt(z.rate) : "Free"}</span></div>
+          <div class="summary__line summary__total"><span>Total</span><span>${fmt(sub + z.rate)}</span></div>
         </aside>
       </div>`);
     const showError = (msg) => { const e = $("#coError"); if (e) e.textContent = msg; const l = $(".checkout__loading"); if (l) l.remove(); };
@@ -323,7 +334,7 @@ function boot() {
       const startSession = () => fetch("/api/create-checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: items.map(({ p, q }) => ({ id: p.id, quantity: q })) })
+        body: JSON.stringify({ zone: z.id, items: items.map(({ p, q }) => ({ id: p.id, quantity: q })) })
       }).then(async (r) => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }))
         .catch(() => ({ ok: false, status: 0, data: {} }));
       let res = await startSession();
@@ -337,8 +348,8 @@ function boot() {
         clientSecret: Promise.resolve(data.client_secret),
         appearance: STRIPE_APPEARANCE,
         fonts: [{ cssSrc: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" }],
-        /* We only deliver to the UK: start the shipping address on the United Kingdom, whatever country the visitor is in. */
-        defaultValues: { shippingAddress: { name: "", address: { country: SHIPS_TO[0] || "GB", line1: "", line2: "", city: "", postal_code: "", state: "" } } }
+        /* A zone with one country (the UK) starts the address there; for the EU, Stripe picks a country the customer can change. */
+        ...(z.countries.length === 1 ? { defaultValues: { shippingAddress: { name: "", address: { country: z.countries[0], line1: "", line2: "", city: "", postal_code: "", state: "" } } } } : {})
       });
       if (!$("#checkout-form")) return;                       /* the checkout was closed while loading */
       $("#checkout-form").innerHTML = "";
@@ -502,9 +513,7 @@ fetch("products.json")
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((db) => {
     CURRENCY = db.currencySymbol || "£";
-    FREE_SHIP = db.freeShippingOver ?? null;
-    if (Array.isArray(db.shipsTo) && db.shipsTo.length) SHIPS_TO = db.shipsTo;
-    SHIPPING = db.shippingFlat ?? SHIPPING;
+    if (Array.isArray(db.shipping?.zones) && db.shipping.zones.length) ZONES = db.shipping.zones;
     db.categories.forEach((c) => { CATS[c.id] = c.name; });
     PRODUCTS = db.products.map((p) => ({ ...p, sub: p.subtitle, cat: p.category, desc: p.description }));
     boot();

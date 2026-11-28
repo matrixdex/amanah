@@ -18,8 +18,8 @@ functions/api/                          Cloudflare Pages Functions for Stripe ch
 ## Products
 
 Products are not hard-coded in the pages. `products.json` holds every product (name, price,
-description, ingredients, directions, warnings, benefits, image) plus the currency, the flat
-shipping charge (`shippingFlat`) and the delivery countries (`shipsTo`). The cart, the checkout
+description, ingredients, directions, warnings, benefits, image) plus the currency and the delivery zones
+(`shipping.zones`: each has a label, its countries and its rate; UK free, EU £10). The cart, the checkout
 summary and Stripe all read the same file. To add or change a product, edit `products.json`
 and put its image in `assets/products/`.
 

@@ -36,8 +36,8 @@ These parameters were configured in Checkout Studio and are already set correctl
 | automatic_tax | { enabled: false } |
 | submit_type | auto |
 | integration_identifier | custom_embedded_web_0001 |
-| shipping_address_collection | `allowed_countries` from `shipsTo` in `products.json` (currently `GB`, UK only) |
-| shipping_options | one fixed rate, "Shipping & Delivery", amount from `shippingFlat` in `products.json` (currently £10, no free-shipping threshold) |
+| shipping_address_collection | `allowed_countries` from the delivery zone the customer picks in the cart (`shipping.zones` in `products.json`: United Kingdom, or the 27 EU countries) |
+| shipping_options | one fixed rate for the chosen zone, "Shipping & Delivery (United Kingdom)" free or "Shipping & Delivery (European Union)" £10, from `shipping.zones` in `products.json` |
 | return_url | `https://<site>/?checkout=complete&session_id={CHECKOUT_SESSION_ID}` (added in code, not in Checkout Studio: the embedded form needs it to finish payments) |
 | payment_method_collection | always (only sent if `mode` is changed to `"subscription"`; Stripe allows it only in that mode) |
 | Stripe API version | 2026-03-25.dahlia (server), Stripe.js `https://js.stripe.com/dahlia/stripe.js` (browser) |
@@ -96,7 +96,7 @@ More test cards: https://docs.stripe.com/testing. Check results under Payments a
 
 ## Next steps
 
-- **Shipping.** Done: the form collects a UK delivery address and adds a flat £10 "Shipping & Delivery" charge to every order. To change the rate or add countries, edit `shippingFlat` and `shipsTo` (two-letter country codes such as `GB`, `IE`) in `products.json` and redeploy. The cart drawer, checkout summary and Stripe all read the same values. The FAQ on the homepage mentions £10 and UK-only delivery in plain text, so update it too if the policy changes.
+- **Shipping.** Done: the cart has a "Delivering to" choice (United Kingdom or European Union, remembered in the browser). Checkout then accepts only addresses in that zone and charges its rate: UK free, EU £10. The zone is saved on the session as `metadata.delivery_zone`. To change rates or countries, edit `shipping.zones` in `products.json` and redeploy; the cart, checkout summary and Stripe all read it. The FAQ, Shipping & Returns and Terms pages describe the rates in plain text, so update them too if the policy changes.
 - **VAT.** `automatic_tax` is off. If you're VAT-registered, enable Stripe Tax, set product tax codes, and turn `automatic_tax` on.
 - **Order emails.** Done: when a session is paid, `functions/api/webhook.js` sends a confirmation to the customer and a new-order notification to `info@amanahealth.uk`, from the Microsoft 365 mailbox `info@amanahealth.uk` through Microsoft Graph (templates and sending in `functions/api/_order-email.js`). Cloudflare secrets: `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`; optional `MS_SENDER`, `ORDER_NOTIFY_EMAIL`. Subscribe the Stripe webhook to `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
   Microsoft 365 setup: register an app in the Microsoft Entra admin centre (single tenant, no API permissions), create a client secret, then in Exchange Online PowerShell limit it to the one mailbox:
