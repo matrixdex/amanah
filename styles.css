@@ -781,3 +781,6 @@ em { font-style: normal; }
 @media (max-width: 760px) { .ga-hero { padding-bottom: 44px; } }
 .ga-hero { padding-bottom: 16px; }
 @media (max-width: 760px) { .ga-hero { padding-bottom: 24px; } }
+/* accordion answers: spacing as padding, not margin, so the animated height is the real final height (no end jump) */
+.details details p, .faq__list details p, .doc .faq__list details p { margin: 0 !important; padding: 0 0 20px; }
+.details details > :not(summary), .faq__list details > :not(summary) { margin-top: 0; margin-bottom: 0; }
