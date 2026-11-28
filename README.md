@@ -1,36 +1,32 @@
-# amanah
+# Amanah Health Products
 
-Four independent storefront designs for **Amanah Health Products** (Dr Ali's range), demo
-stores, no real orders are taken.
-
-```
-index.html · styles.css   simple root page linking to the four sites
-web_1/   Editorial
-web_3/   Gallery · Mughal garden
-web_4/   Swiss grid
-web_5/   Bento
-```
-
-Each `web_N` folder is fully self-contained and links to nothing outside itself:
+Online shop for **Amanah Health Products Limited** (Dr Ali's range). The site lives at the
+repository root; the earlier design explorations (four storefront designs) are kept on the
+`designs` branch.
 
 ```
-web_N/index.html · styles.css · app.js
-web_N/products.json            the product database (single source of truth)
-web_N/assets/products/*.jpg    product images referenced by products.json
+index.html, shop.html, product.html     home, all products, one page per product (?id=)
+about.html, benefits.html, faq.html     information pages
+shipping.html, contact.html             delivery, returns and contact
+privacy.html, terms.html, disclaimer.html, 404.html
+styles.css, app.js                      design and shop logic (cart, checkout, accordions)
+products.json                           product database: names, prices, benefits, shipping
+assets/                                 logo, hero, product and About photos
+functions/api/                          Cloudflare Pages Functions for Stripe checkout
 ```
 
 ## Products
 
-Products are **not** hard-coded in the pages. `products.json` holds every product
-(name, price, category, description, ingredients, directions, warnings, image path) plus the
-currency and shipping settings, and `app.js` renders the shop, product pages, bag and checkout
-from it. To add or change a product, edit `products.json` and drop its image into
-`assets/products/`. Prices are placeholders until confirmed.
+Products are not hard-coded in the pages. `products.json` holds every product (name, price,
+description, ingredients, directions, warnings, benefits, image) plus the currency, the flat
+shipping charge (`shippingFlat`) and the delivery countries (`shipsTo`). The cart, the checkout
+summary and Stripe all read the same file. To add or change a product, edit `products.json`
+and put its image in `assets/products/`.
 
-`products.json` is loaded with `fetch()`, so open a site through a web server
-(e.g. `python3 -m http.server`) rather than double-clicking the file.
+`products.json` is loaded with `fetch()`, so preview the site through a web server
+(for example `python3 -m http.server`) rather than opening the files directly.
 
-## Keeping one design
+## Payments
 
-Delete the other `web_N` folders, move everything inside the chosen `web_N/` to the repo
-root, and delete the old root `index.html` and `styles.css` first.
+Stripe's embedded checkout form. Setup, keys and remaining steps are in
+[STRIPE_INTEGRATION_TODO.md](STRIPE_INTEGRATION_TODO.md).
