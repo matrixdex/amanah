@@ -957,3 +957,15 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .bag.is-bumped { animation: bag-bump 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
 @keyframes bag-bump { 0% { scale: 1; } 35% { scale: 1.12; } 100% { scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .bag.is-bumped { animation: none; } }
+
+/* ===== Hero: "for body & mind" in the same dark green as "Daily essentials" ===== */
+.ga-hero h1 em { color: inherit !important; }
+
+/* ===== Header cart: plain link, item count in a small teal badge ===== */
+.bag { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; color: var(--muted) !important; display: inline-flex; align-items: center; gap: 8px; }
+.bag:hover { color: var(--text) !important; background: none !important; }
+.cart-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: var(--teal); color: #fff; font-size: 16px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cart-badge.is-empty { display: none; }
+.menu__cart .cart-badge { margin-left: 6px; vertical-align: middle; }
+.cart-badge.is-bumped { animation: bag-bump 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .cart-badge.is-bumped { animation: none; } }
