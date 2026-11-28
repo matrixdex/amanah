@@ -13,6 +13,7 @@
       {
         "id": "uk",
         "label": "United Kingdom",
+        "short": "UK",
         "countries": [
           "GB"
         ],
@@ -21,6 +22,7 @@
       {
         "id": "eu",
         "label": "European Union",
+        "short": "EU",
         "countries": [
           "AT",
           "BE",

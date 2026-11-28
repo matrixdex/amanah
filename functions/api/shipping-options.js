@@ -36,7 +36,7 @@ export async function onRequestPost({ request, env }) {
       shipping_options: [{
         shipping_rate_data: {
           type: "fixed_amount",
-          display_name: `Shipping & Delivery (${zone.label})`,
+          display_name: `Shipping & Delivery (${zone.short || zone.label})`,
           fixed_amount: { amount: Math.round(Number(zone.rate || 0) * 100), currency: String(db.currency || "GBP").toLowerCase() },
         },
       }],

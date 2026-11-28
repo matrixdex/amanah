@@ -37,7 +37,7 @@ These parameters were configured in Checkout Studio and are already set correctl
 | submit_type | auto |
 | integration_identifier | custom_embedded_web_0001 |
 | shipping_address_collection | `allowed_countries`: every country in `shipping.zones` in `products.json` (United Kingdom and the 27 EU countries) |
-| shipping_options | starts as "Shipping & Delivery (United Kingdom)", free; `/api/shipping-options` replaces it with the rate for the customer's country as soon as they pick it (EU £10) |
+| shipping_options | starts as "Shipping & Delivery (UK)", free; `/api/shipping-options` replaces it with the rate for the customer's country as soon as they pick it (EU £10) |
 | return_url | `https://<site>/?checkout=complete&session_id={CHECKOUT_SESSION_ID}` (added in code, not in Checkout Studio: the embedded form needs it to finish payments) |
 | payment_method_collection | always (only sent if `mode` is changed to `"subscription"`; Stripe allows it only in that mode) |
 | Stripe API version | 2026-03-25.dahlia (server), Stripe.js `https://js.stripe.com/dahlia/stripe.js` (browser) |

@@ -351,7 +351,7 @@ function boot() {
       const showShipping = (country) => {
         const z = zoneFor(country);
         if (!z || !$("#coShip")) return;
-        $("#coShipLabel").textContent = `Shipping & Delivery (${z.label})`;
+        $("#coShipLabel").textContent = `Shipping & Delivery (${z.short || z.label})`;
         $("#coShip").textContent = z.rate ? fmt(z.rate) : "Free";
         $("#coTotal").textContent = fmt(sub + z.rate);
       };
