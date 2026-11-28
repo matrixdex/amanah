@@ -1037,3 +1037,10 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .ga-news.ga-sec { padding-top: 48px !important; padding-bottom: 48px !important; }
 .ga-news.ga-sec::before { margin-bottom: 48px !important; }
 .ga-news h2.ga-h2 { margin-bottom: 48px !important; }
+
+/* ===== Cart icon in place of the word "Cart" ===== */
+.cart-icon { display: block; flex: none; width: 1.25em; height: 1.25em; }
+.be-bag { padding-left: 14px !important; }
+.drawer__title { display: flex; align-items: center; }
+.drawer__title .cart-icon { width: 28px; height: 28px; }
+.menu__links .menu__cart .cart-icon { width: 0.9em; height: 0.9em; }
