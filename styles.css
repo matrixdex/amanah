@@ -986,3 +986,13 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .be-bag:hover .cart-badge { background: var(--teal); }
 .be-pill .menu-btn { width: 38px; height: 38px; margin: 0; }
 @media (max-width: 760px) { .be-links { display: none; } .be-pill { gap: 14px; } }
+
+/* ===== About page: one 48px gap between everything (the motif-to-heading gap) ===== */
+.ga-ab { --ab-gap: 48px; }
+.ga-ab .ga-ab__hero { padding: var(--ab-gap) 0 !important; gap: var(--ab-gap) !important; }
+.ga-ab .ga-ab__name { padding-top: var(--ab-gap) !important; padding-bottom: 0 !important; }
+.ga-ab .ga-sec::before { margin-bottom: var(--ab-gap) !important; }
+.ga-ab .ga-ab__name h2 { margin: 0 0 var(--ab-gap) !important; }
+.ga-ab .ga-ab__trio { padding-top: var(--ab-gap) !important; padding-bottom: var(--ab-gap) !important; border-top: 0 !important; }
+.ga-ab .ga-ab__trio .ga-more { padding-top: var(--ab-gap) !important; }
+.ga-ab .ga-ab__cta { gap: var(--ab-gap) !important; margin-bottom: var(--ab-gap) !important; }
