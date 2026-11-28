@@ -82,6 +82,7 @@ function boot() {
     cart[id] = Math.min((cart[id] || 0) + qty, 20);
     saveCart(); renderCart();
     toast(`Added ${byId(id).name}`);
+    $$(".bag").forEach((el) => { el.classList.remove("is-bumped"); void el.offsetWidth; el.classList.add("is-bumped"); });
   }
   function setQty(id, q) {
     if (q <= 0) delete cart[id]; else cart[id] = Math.min(q, 20);
@@ -208,6 +209,7 @@ function boot() {
   function renderCart() {
     const items = cartItems(), sub = subtotal();
     $$("[data-cart-count]").forEach((el) => (el.textContent = items.reduce((s, i) => s + i.q, 0)));
+    $$(".bag").forEach((el) => el.classList.toggle("has-items", items.length > 0));
     /* Shipping & Delivery sits on its own row above the subtotal, and the subtotal includes it. */
     const ship = !items.length ? 0 : (FREE_SHIP != null && sub >= FREE_SHIP ? 0 : SHIPPING);
     $("#shipRow").hidden = !items.length;
