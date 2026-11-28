@@ -418,7 +418,7 @@ function boot() {
         <div class="pdp__media">${art(p)}</div>
         <div class="pdp__info">
           <h1>${esc(p.name)}</h1>
-          <p class="pdp__sub">${esc(p.sub)}</p>
+          ${/\d/.test(p.size || "") ? `<p class="pdp__sub">${esc(p.size)}</p>` : ""}
           <p class="pdp__price">${fmt(p.price)}</p>
           <p class="pdp__desc">${esc(p.desc)}</p>
           <div class="pdp__buy">
