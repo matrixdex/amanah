@@ -1032,3 +1032,8 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 
 /* ===== Home FAQ: 48px from the heading to the first divider, matching the motif above ===== */
 .ga-faq h2.ga-h2 { margin-bottom: 48px !important; }
+
+/* ===== Newsletter box: 48px between every part ===== */
+.ga-news.ga-sec { padding-top: 48px !important; padding-bottom: 48px !important; }
+.ga-news.ga-sec::before { margin-bottom: 48px !important; }
+.ga-news h2.ga-h2 { margin-bottom: 48px !important; }
