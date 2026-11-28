@@ -897,3 +897,9 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .ga-garden { padding-bottom: 0 !important; }
 .ga-about { padding-top: 90px !important; }
 @media (max-width: 760px) { .ga-about { padding-top: 60px !important; } }
+
+/* widescreen: twice the space around the hero Shop All button */
+@media (min-width: 761px) {
+  .ga-circle { margin-bottom: 72px !important; }
+  .ga-hero { padding-bottom: 52px !important; }
+}
