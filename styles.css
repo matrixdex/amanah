@@ -903,3 +903,7 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
   .ga-circle { margin-bottom: 72px !important; }
   .ga-hero { padding-bottom: 52px !important; }
 }
+
+/* home products: band start to motif matches Shop All to band end */
+#products.ga-sec { padding-top: 72px; }
+@media (max-width: 760px) { #products.ga-sec { padding-top: 54px; } }
