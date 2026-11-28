@@ -926,3 +926,15 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
   .ga-hero__cta { margin-bottom: 46px; }
   .ga-circle { margin-bottom: 0 !important; }
 }
+
+/* ===== Home hero: Shop All centred between the title and the photo ===== */
+@media (min-width: 761px) {
+  .ga-hero { padding-top: calc((136px + var(--free)) / 3) !important; }
+  .ga-hero h1 { margin-bottom: calc((136px + var(--free)) / 3) !important; }
+  .ga-hero__cta { margin-bottom: calc((136px + var(--free)) / 3); }
+}
+@media (max-width: 760px) {
+  .ga-hero { padding-top: 39px !important; }
+  .ga-hero h1 { margin-bottom: 39px !important; }
+  .ga-hero__cta { margin-bottom: 39px; }
+}
