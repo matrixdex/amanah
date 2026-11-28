@@ -82,7 +82,10 @@ export async function onRequestPost({ request, env }) {
       publishable_key: env.STRIPE_PUBLISHABLE_KEY,
     });
   } catch (err) {
-    console.error("Checkout Session creation failed:", err.message);
-    return Response.json({ error: "Checkout could not be started. Please try again." }, { status: 500 });
+    console.error("Checkout Session creation failed:", err.type, err.code, err.message);
+    const body = { error: "Checkout could not be started. Please try again." };
+    // Test keys only: include Stripe's reason so setup problems can be diagnosed. Never shown with live keys.
+    if (/^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY)) body.detail = `${err.type || ""} ${err.code || ""}: ${err.message}`.trim();
+    return Response.json(body, { status: 500 });
   }
 }
