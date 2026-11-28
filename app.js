@@ -413,7 +413,7 @@ function boot() {
       offers: { "@type": "Offer", priceCurrency: "GBP", price: p.price.toFixed(2), availability: "https://schema.org/InStock" } });
     document.head.appendChild(ld);
     let qty = 1;
-    const details = [["Ingredients", p.ingredients], ["Directions", p.directions], ["Warnings", p.warnings], ["Storage", p.storage]].filter((r) => r[1]);
+    const details = [["Ingredients", p.ingredients], ["Directions for Use", p.directions], ["Warnings", p.warnings], ["Storage", p.storage]].filter((r) => r[1]);
     host.innerHTML = `
       <nav class="crumbs" aria-label="Breadcrumb"><a href="shop.html">Shop</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
       <div class="pdp pdp--page">

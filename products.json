@@ -112,7 +112,7 @@
       "size": "100 tablets",
       "description": "A natural blend by the renowned physician Hakeem Abdul Hameed, first formulated in the 1920s. A healthy gut and regular bowel movement are key to good health.",
       "ingredients": null,
-      "directions": null,
+      "directions": "Take 1 tablet at bedtime with a glass of lukewarm water. Up to 4 tablets can be taken, depending on need. If possible, drink a glass of warm water on an empty stomach.",
       "warnings": "Consult your healthcare provider before use, particularly if you are pregnant, breastfeeding, or managing a medical condition. Do not exceed the recommended daily dose. If symptoms persist, discontinue use and seek medical advice.",
       "storage": "Store in a cool and dry place.",
       "image": "assets/products/bowel-ease-concept.jpg",
@@ -170,22 +170,50 @@
       "category": "nutrition",
       "price": 45.0,
       "size": "200g",
-      "description": "Dr Ali's TGF Powder, now in a new and improved formula.",
-      "ingredients": null,
-      "directions": null,
-      "warnings": "Consult your healthcare provider before use, particularly if you are pregnant, breastfeeding, or managing a medical condition. Do not exceed the recommended daily dose. If symptoms persist, discontinue use and seek medical advice.",
-      "storage": "Store in a cool and dry place.",
+      "description": "Dr Ali's TGF Powder, now in a new and improved formula: a blend of turmeric, ginger, fenugreek, and black pepper. Take one teaspoon with warm water, once or twice daily.",
+      "ingredients": "Curcuma longa (turmeric), Zingiber officinale (ginger), Trigonella foenum-graecum (fenugreek), Piper nigrum (black pepper).",
+      "directions": "Take one teaspoon with warm water, once or twice daily.",
+      "warnings": "Allergies: ensure you are not allergic to any of the ingredients. Medication interaction: if you are on blood thinners, diabetic medications, or other prescriptions, consult a healthcare provider before regular use. Pregnancy and breastfeeding: use with caution and consult a healthcare professional.",
+      "storage": "Store in a cool, dry place, away from direct sunlight. Keep the product tightly sealed and use within 6 months of opening.",
       "image": "assets/products/tgf-powder.jpg",
       "imageAlt": "Amanah Health Products Dr Ali's TGF Powder pouch",
       "available": true,
       "benefits": [
         {
-          "title": "New & improved formula",
-          "text": "Dr Ali's TGF Powder in its updated formula."
+          "title": "Reduces inflammation",
+          "text": "Helps with joint pain, arthritis, and general inflammation."
         },
         {
-          "title": "200g pack",
-          "text": "Net weight 200g."
+          "title": "Aids digestion",
+          "text": "Improves gut health, reduces bloating, and supports regular bowel movements."
+        },
+        {
+          "title": "Boosts immunity",
+          "text": "Fights infections and enhances overall immune health."
+        },
+        {
+          "title": "Regulates blood sugar",
+          "text": "Helps control blood sugar levels and improve insulin sensitivity."
+        },
+        {
+          "title": "Improves heart health",
+          "text": "Lowers bad cholesterol and supports healthy blood circulation."
+        },
+        {
+          "title": "Rich in antioxidants",
+          "text": "Protects the body from damage by neutralising free radicals."
+        },
+        {
+          "title": "Supports weight loss",
+          "text": "Enhances metabolism, controls appetite, and aids fat burning."
+        },
+        {
+          "title": "Relieves pain",
+          "text": "Eases muscle pain, menstrual cramps, and migraines."
+        },
+        {
+          "title": "Balances hormones",
+          "text": "Helps with PMS, menopause symptoms, and overall hormonal health."
         }
       ]
     }
