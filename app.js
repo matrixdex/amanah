@@ -428,7 +428,7 @@ function boot() {
             <button class="btn" id="pdpAdd">Add to cart</button>
           </div>
           <div class="benefits" aria-label="Health benefits"><ul>${(p.benefits || []).map((b) => `<li><strong>${esc(b.title)}</strong><span>${esc(b.text)}</span></li>`).join("")}</ul></div>
-          <div class="details">${details.map(([k, v]) => `<details><summary>${k}</summary><p>${esc(v)}</p></details>`).join("")}</div>
+          <div class="details">${details.map(([k, v]) => `<details><summary>${k}</summary><p>${(Array.isArray(v) ? v : [v]).map(esc).join("<br>")}</p></details>`).join("")}</div>
         </div>
       </div>`;
     $$("[data-q]", host).forEach((b) => b.addEventListener("click", () => {
