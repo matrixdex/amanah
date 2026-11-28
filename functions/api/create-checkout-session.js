@@ -50,10 +50,15 @@ export async function onRequestPost({ request, env }) {
   // TODO: Set mode to "subscription" if selling recurring products.
   const mode = "payment";
 
+  // Our own order number, stored on the session and the payment so it can be searched in the Stripe Dashboard.
+  const orderNumber = newOrderNumber();
+
   const sessionParams = {
     ui_mode: "form",
     mode,
     line_items,
+    client_reference_id: orderNumber,
+    metadata: { order_number: orderNumber },
     billing_address_collection: "auto",
     phone_number_collection: { enabled: false },
     automatic_tax: { enabled: false },
@@ -73,6 +78,11 @@ export async function onRequestPost({ request, env }) {
   };
   if (mode === "subscription") {
     sessionParams.payment_method_collection = "always";
+  } else {
+    sessionParams.payment_intent_data = {
+      description: `Amanah order ${orderNumber}`,
+      metadata: { order_number: orderNumber },
+    };
   }
 
   try {
@@ -88,4 +98,11 @@ export async function onRequestPost({ request, env }) {
     if (/^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY)) body.detail = `${err.type || ""} ${err.code || ""}: ${err.message}`.trim();
     return Response.json(body, { status: 500 });
   }
+}
+
+// "AMN-" and 8 random characters, leaving out ones that are easy to misread (0, O, 1, I, L).
+function newOrderNumber() {
+  const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return "AMN-" + Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
 }

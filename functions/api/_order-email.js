@@ -3,8 +3,9 @@
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// The number set when checkout started (see create-checkout-session.js); older sessions fall back to their ID.
 export function orderNumber(session) {
-  return "AMN-" + String(session.id).slice(-8).toUpperCase();
+  return session.metadata?.order_number || session.client_reference_id || "AMN-" + String(session.id).slice(-8).toUpperCase();
 }
 
 function money(pence, currency) {
