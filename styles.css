@@ -766,3 +766,6 @@ em { font-style: normal; }
 .be-btn { display: inline-block; padding: 15px 34px; border-radius: 999px; background: var(--btn-bg); color: var(--btn-text); letter-spacing: 0.04em; transition: background 0.3s, color 0.3s; }
 .be-btn:hover { background: var(--hl); color: var(--on-hl); }
 .bp__media img { height: auto; }
+
+/* About: the three arched photos sit level */
+.ga-ab__arches figure:nth-child(2) { transform: none !important; }
