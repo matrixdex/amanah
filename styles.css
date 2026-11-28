@@ -874,3 +874,6 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .bp__media { align-self: start; }
 .bp__body { justify-content: flex-start; }
 .bp__body h2 { margin-top: 0; line-height: 1.1; }
+
+/* footer: "Amanah" at the same size as the column headings */
+.ga-site-foot .foot-id { font-size: 18.72px !important; }
