@@ -1044,3 +1044,8 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .drawer__title { display: flex; align-items: center; }
 .drawer__title .cart-icon { width: 28px; height: 28px; }
 .menu__links .menu__cart .cart-icon { width: 0.9em; height: 0.9em; }
+
+/* ===== Health Benefits: 48px between products ===== */
+.bp { padding-top: 24px !important; padding-bottom: 24px !important; }
+.bp:first-child { padding-top: 0 !important; }
+.bp:last-child { padding-bottom: 0 !important; }

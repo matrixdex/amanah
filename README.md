@@ -30,3 +30,10 @@ and put its image in `assets/products/`.
 
 Stripe's embedded checkout form. Setup, keys and remaining steps are in
 [STRIPE_INTEGRATION_TODO.md](STRIPE_INTEGRATION_TODO.md).
+
+## To do
+
+- [ ] **Real test order.** Place one real order on amanahealth.uk with your own card and email, then refund it in Stripe. Check both order emails arrive (no `[TEST]` tag), the live webhook shows 200, and the payment description reads "Amanah order AMN-…" matching the emails.
+- [ ] **Bowel Ease Concept quantity.** Add its weight or count to `size` and `subtitle` in `products.json`, so its product page shows the quantity under the title like the other products.
+- [ ] **VAT.** If the company is VAT-registered, add the VAT number to the footer and legal pages, and turn on Stripe Tax (see [STRIPE_INTEGRATION_TODO.md](STRIPE_INTEGRATION_TODO.md)).
+- [ ] **Search and sharing.** Add a description and share image (Open Graph) to every page, a `sitemap.xml` and `robots.txt`, and check the favicon, so Google results and link previews show the shop properly.
