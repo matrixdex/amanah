@@ -866,3 +866,5 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
   .ga-herbs li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
   .foot-bottom, .ga-site-foot .foot-brand { justify-content: center; text-align: center; width: 100%; }
 }
+/* information page titles: same scale as the Shop All title */
+.ga-docpage .doc-head h1 { font-size: clamp(2.4rem, 5vw, 4rem) !important; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
