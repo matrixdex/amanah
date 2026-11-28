@@ -1025,3 +1025,7 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 }
 .modal { --modal-x-top: 64px; --modal-x-right: 32px; }
 @media (max-width: 760px) { .modal { --modal-x-top: 32px; --modal-x-right: 12px; } }
+
+/* ===== Phone menu: Cart at the same size as Shop, About, and FAQ, still in the header's pill style ===== */
+.menu__links .menu__cart { font-family: var(--font-head); font-size: max(16px, clamp(2.4rem, 11vw, 3.4rem)); line-height: 1.12; letter-spacing: -0.025em; gap: 0.3em; padding: 0.12em 0.18em 0.12em 0.5em; margin-top: 0.3em; }
+.menu__links .menu__cart .cart-badge, .menu__links .menu__cart .cart-badge.is-empty { font-size: 0.6em; min-width: 1.6em; height: 1.6em; padding: 0 0.45em; border-radius: 999px; letter-spacing: 0; }
