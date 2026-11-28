@@ -480,16 +480,19 @@ function boot() {
     if (opening) d.open = true;
     const end = opening ? d.scrollHeight : summary.offsetHeight + (parseFloat(getComputedStyle(d).borderTopWidth) || 0) + (parseFloat(getComputedStyle(d).borderBottomWidth) || 0);
     d.style.overflow = "hidden";
+    d.style.willChange = "height";
+    /* One evenly paced curve for height, fade and the +/x icon, so nothing lingers at the end. */
+    const timing = { duration: 260, easing: "cubic-bezier(0.4, 0, 0.2, 1)" };
     const content = [...d.children].filter((c) => c !== summary);
-    content.forEach((c) => c.animate({ opacity: opening ? [0, 1] : [1, 0] }, { duration: 260, easing: "ease-out", fill: "both" }));
-    d._anim = d.animate({ height: [`${start}px`, `${end}px`] }, { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    const fades = content.map((c) => c.animate({ opacity: opening ? [0, 1] : [1, 0] }, { ...timing, fill: "forwards" }));
+    d._anim = d.animate({ height: [`${start}px`, `${end}px`] }, timing);
+    const done = () => { d.style.overflow = ""; d.style.willChange = ""; d._anim = null; fades.forEach((a) => a.cancel()); };
     d._anim.onfinish = () => {
       if (!opening) d.open = false;
       d._closing = false;
-      d.style.overflow = ""; d._anim = null;
-      content.forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
+      done();
     };
-    d._anim.oncancel = () => { d.style.overflow = ""; };
+    d._anim.oncancel = () => { d.style.overflow = ""; d.style.willChange = ""; fades.forEach((a) => a.cancel()); };
   });
 })();
 

@@ -773,3 +773,6 @@ em { font-style: normal; }
 .ga-statement { margin-bottom: 44px !important; }
 .ga-trio h3 { margin-top: 0 !important; }
 @media (max-width: 760px) { .ga-statement { margin-bottom: 32px !important; } .ga-trio { gap: 28px !important; } }
+/* accordion icon turns in step with the panel */
+.faq__list summary::after { transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1); }
+.details summary::after { transition: rotate 0.26s cubic-bezier(0.4, 0, 0.2, 1); }
