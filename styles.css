@@ -938,3 +938,8 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
   .ga-hero h1 { margin-bottom: 39px !important; }
   .ga-hero__cta { margin-bottom: 39px; }
 }
+
+/* ===== Add to cart buttons: logo teal ===== */
+:root { --teal: #00626a; --teal-dark: #004d54; }
+#pdpAdd, .card__add, .cell__add, .row__add { background: var(--teal) !important; border-color: var(--teal) !important; color: #fff !important; }
+#pdpAdd:hover:not(:disabled), .card__add:hover, .cell__add:hover, .row__add:hover { background: var(--teal-dark) !important; border-color: var(--teal-dark) !important; color: #fff !important; }
