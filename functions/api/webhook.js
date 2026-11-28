@@ -2,7 +2,7 @@
 // Receives Stripe events. Point a webhook endpoint in the Stripe Dashboard at https://<your-domain>/api/webhook
 // and subscribe it to checkout.session.completed and checkout.session.async_payment_succeeded.
 import Stripe from "stripe";
-import { orderSummary, customerEmail, shopEmail, sendEmail } from "./_order-email.js";
+import { orderSummary, customerEmail, shopEmail, emailConfigured, senderAddress, getMailer } from "./_order-email.js";
 
 export async function onRequestPost({ request, env }) {
   if (!env.STRIPE_WEBHOOK_SECRET || !env.STRIPE_SECRET_KEY) return new Response("Stripe keys not configured", { status: 500 });
@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
       try {
         await fulfil(stripe, env, session, new URL(request.url).origin);
       } catch (err) {
-        // A non-2xx response makes Stripe retry the event later; the idempotency keys prevent duplicate emails.
+        // Nothing was sent yet: a non-2xx response makes Stripe retry the event later.
         console.error("Order email failed for", session.id, err.message);
         return new Response("Order email failed", { status: 500 });
       }
@@ -53,21 +53,26 @@ export async function onRequestPost({ request, env }) {
 }
 
 async function fulfil(stripe, env, session, origin) {
-  if (!env.RESEND_API_KEY) {
-    console.warn("RESEND_API_KEY is not set: no order emails sent for", session.id);
+  if (!emailConfigured(env)) {
+    console.warn("MS_TENANT_ID, MS_CLIENT_ID or MS_CLIENT_SECRET is not set: no order emails sent for", session.id);
     return;
   }
   const items = await stripe.checkout.sessions.listLineItems(session.id, { limit: 100 });
   const order = orderSummary(session, items.data);
   const site = env.SITE_URL || origin;
-  const shopTo = env.ORDER_NOTIFY_EMAIL || "info@amanahealth.uk";
+  const shopTo = env.ORDER_NOTIFY_EMAIL || senderAddress(env);
+  const send = await getMailer(env);
 
-  if (order.email) {
-    const mail = customerEmail(order, site);
-    await sendEmail(env, { to: order.email, replyTo: shopTo, ...mail, idempotencyKey: `${session.id}-customer` });
+  // 1. The customer's confirmation. If this fails, the error reaches Stripe, which retries the event.
+  if (order.email) await send({ to: order.email, replyTo: shopTo, ...customerEmail(order, site) });
+
+  // 2. The shop's notification. A failure here is only logged: retrying would send the customer a second
+  //    confirmation, and the order is in the Stripe Dashboard either way.
+  try {
+    await send({ to: shopTo, replyTo: order.email || undefined, saveToSent: false, ...shopEmail(order, site) });
+  } catch (err) {
+    console.error("Shop notification failed for", order.number, session.id, err.message);
   }
-  const mail = shopEmail(order, site);
-  await sendEmail(env, { to: shopTo, replyTo: order.email || undefined, ...mail, idempotencyKey: `${session.id}-shop` });
   console.log("Order emails sent:", order.number, session.id);
   // TODO: store the order (Cloudflare D1) and create the Sendcloud label here.
 }

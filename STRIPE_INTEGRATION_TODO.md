@@ -98,7 +98,16 @@ More test cards: https://docs.stripe.com/testing. Check results under Payments a
 
 - **Shipping.** Done: the form collects a UK delivery address and adds a flat £10 "Shipping & Delivery" charge to every order. To change the rate or add countries, edit `shippingFlat` and `shipsTo` (two-letter country codes such as `GB`, `IE`) in `products.json` and redeploy. The cart drawer, checkout summary and Stripe all read the same values. The FAQ on the homepage mentions £10 and UK-only delivery in plain text, so update it too if the policy changes.
 - **VAT.** `automatic_tax` is off. If you're VAT-registered, enable Stripe Tax, set product tax codes, and turn `automatic_tax` on.
-- **Order emails.** Done: when a session is paid, `functions/api/webhook.js` sends a confirmation to the customer and a new-order notification to `info@amanahealth.uk`, through Resend (templates in `functions/api/_order-email.js`). Setup: verify `amanahealth.uk` in Resend, add `RESEND_API_KEY` as a Cloudflare secret, and subscribe the Stripe webhook to `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Optional variables: `ORDER_NOTIFY_EMAIL`, `ORDER_EMAIL_FROM`.
+- **Order emails.** Done: when a session is paid, `functions/api/webhook.js` sends a confirmation to the customer and a new-order notification to `info@amanahealth.uk`, from the Microsoft 365 mailbox `info@amanahealth.uk` through Microsoft Graph (templates and sending in `functions/api/_order-email.js`). Cloudflare secrets: `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`; optional `MS_SENDER`, `ORDER_NOTIFY_EMAIL`. Subscribe the Stripe webhook to `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
+  Microsoft 365 setup: register an app in the Microsoft Entra admin centre (single tenant, no API permissions), create a client secret, then in Exchange Online PowerShell limit it to the one mailbox:
+  ```powershell
+  Connect-ExchangeOnline
+  New-ServicePrincipal -AppId <client-id> -ObjectId <enterprise-app-object-id> -DisplayName "Amanah website"
+  New-ManagementScope -Name "Amanah website mailbox" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'info@amanahealth.uk'"
+  New-ManagementRoleAssignment -App <client-id> -Role "Application Mail.Send" -CustomResourceScope "Amanah website mailbox"
+  Test-ServicePrincipalAuthorization -Identity <client-id> -Resource info@amanahealth.uk
+  ```
+  The client secret expires (at most 24 months): renew it in Entra and update `MS_CLIENT_SECRET` before then.
 - **Fulfilment.** Still to do in `functions/api/webhook.js`: create the Sendcloud label and store the order (Cloudflare D1).
 - **Order tracking.** Save `session.id`, the PaymentIntent id and customer email with each order so refunds and customer questions can be traced.
 

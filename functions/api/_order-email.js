@@ -1,4 +1,4 @@
-// Order emails, sent through Resend (https://resend.com) when a Checkout Session is paid.
+// Order emails, sent from the shop's Microsoft 365 mailbox through Microsoft Graph when a Checkout Session is paid.
 // Used by webhook.js. This file exports no request handler, so it is not a public route.
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -154,24 +154,51 @@ export function shopEmail(o, site) {
   return { subject: `${o.livemode ? "" : "[TEST] "}New order ${o.number}: ${o.total}`, html: layout({ preheader: `${o.items.length} item${o.items.length === 1 ? "" : "s"}, ${o.total}`, body, site }), text };
 }
 
-// Sends one email. The idempotency key stops Stripe's webhook retries from sending duplicates.
-export async function sendEmail(env, { to, replyTo, subject, html, text, idempotencyKey }) {
-  const res = await fetch("https://api.resend.com/emails", {
+export function emailConfigured(env) {
+  return !!(env.MS_TENANT_ID && env.MS_CLIENT_ID && env.MS_CLIENT_SECRET);
+}
+
+export function senderAddress(env) {
+  return env.MS_SENDER || "info@amanahealth.uk";
+}
+
+// App-only access token for Microsoft Graph (client credentials). The app may only send as the
+// mailbox it is scoped to in Exchange Online; see STRIPE_INTEGRATION_TODO.md.
+async function graphToken(env) {
+  const res = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(env.MS_TENANT_ID)}/oauth2/v2.0/token`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-      "Idempotency-Key": idempotencyKey,
-    },
-    body: JSON.stringify({
-      from: env.ORDER_EMAIL_FROM || "Amanah <orders@amanahealth.uk>",
-      to: [to],
-      reply_to: replyTo,
-      subject,
-      html,
-      text,
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: env.MS_CLIENT_ID,
+      client_secret: env.MS_CLIENT_SECRET,
+      scope: "https://graph.microsoft.com/.default",
+      grant_type: "client_credentials",
     }),
   });
-  if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  return res.json();
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) throw new Error(`Microsoft sign-in ${res.status}: ${data.error || ""} ${(data.error_description || "").split("\r")[0]}`.trim());
+  return data.access_token;
+}
+
+// Sends one email from the shop mailbox. Pass a token from getMailer() to reuse it for several emails.
+export async function getMailer(env) {
+  const token = await graphToken(env);
+  const from = senderAddress(env);
+  return async function send({ to, replyTo, subject, html, saveToSent = true }) {
+    const message = {
+      subject,
+      body: { contentType: "HTML", content: html },
+      toRecipients: [{ emailAddress: { address: to } }],
+    };
+    if (replyTo) message.replyTo = [{ emailAddress: { address: replyTo } }];
+    const res = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(from)}/sendMail`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ message, saveToSentItems: saveToSent }),
+    });
+    if (res.status !== 202) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(`Microsoft Graph ${res.status}: ${err.error?.code || ""} ${err.error?.message || ""}`.trim());
+    }
+  };
 }
