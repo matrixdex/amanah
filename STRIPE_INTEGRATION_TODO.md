@@ -98,7 +98,8 @@ More test cards: https://docs.stripe.com/testing. Check results under Payments a
 
 - **Shipping.** Done: the form collects a UK delivery address and adds a flat £10 "Shipping & Delivery" charge to every order. To change the rate or add countries, edit `shippingFlat` and `shipsTo` (two-letter country codes such as `GB`, `IE`) in `products.json` and redeploy. The cart drawer, checkout summary and Stripe all read the same values. The FAQ on the homepage mentions £10 and UK-only delivery in plain text, so update it too if the policy changes.
 - **VAT.** `automatic_tax` is off. If you're VAT-registered, enable Stripe Tax, set product tax codes, and turn `automatic_tax` on.
-- **Fulfilment.** In `functions/api/webhook.js`, on `checkout.session.completed`: send the order email (Postmark or Resend), create the Sendcloud label, and store the order (Cloudflare D1).
+- **Order emails.** Done: when a session is paid, `functions/api/webhook.js` sends a confirmation to the customer and a new-order notification to `info@amanahealth.uk`, through Resend (templates in `functions/api/_order-email.js`). Setup: verify `amanahealth.uk` in Resend, add `RESEND_API_KEY` as a Cloudflare secret, and subscribe the Stripe webhook to `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Optional variables: `ORDER_NOTIFY_EMAIL`, `ORDER_EMAIL_FROM`.
+- **Fulfilment.** Still to do in `functions/api/webhook.js`: create the Sendcloud label and store the order (Cloudflare D1).
 - **Order tracking.** Save `session.id`, the PaymentIntent id and customer email with each order so refunds and customer questions can be traced.
 
 ## Resources
