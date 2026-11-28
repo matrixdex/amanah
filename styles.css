@@ -889,3 +889,6 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 #products .ga-more { padding-top: 48px; }
 #products.ga-sec { padding-bottom: 72px; }
 @media (max-width: 760px) { #products .ga-more { padding-top: 30px; } #products.ga-sec { padding-bottom: 54px; } }
+/* home products: title to cards matches cards to Shop All */
+#products h2.ga-h2 { margin-bottom: 60px; }
+@media (max-width: 760px) { #products h2.ga-h2 { margin-bottom: 42px; } }
