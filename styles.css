@@ -1050,3 +1050,17 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .bp:first-child { padding-top: 0 !important; }
 .bp:last-child { padding-bottom: 0 !important; }
 
+
+/* ===== Home hero: "Free shipping across the UK" under Shop All, in the label crimson ===== */
+:root { --crimson: #731920; }   /* product label red: C0 M78 Y72 K55 */
+.ga-hero__note { margin: 0; color: var(--crimson); font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: 0.01em; }
+@media (min-width: 761px) {
+  /* the note (14px gap + one 24px line) joins Shop All; the free space shrinks by its height so the photo stays half in view */
+  .ga-hero { --free: max(0px, calc(100svh - 72px - 2 * var(--fs) - var(--hh) / 2 - 144px - 87px - 38px)); }
+  .ga-hero .ga-hero__cta { margin-bottom: 14px !important; }
+  .ga-hero__note { margin-bottom: calc((136px + var(--free)) / 3); }
+}
+@media (max-width: 760px) {
+  .ga-hero .ga-hero__cta { margin-bottom: 14px !important; }
+  .ga-hero .ga-hero__note { order: 4; }
+}
