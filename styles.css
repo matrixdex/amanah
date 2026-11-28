@@ -776,3 +776,8 @@ em { font-style: normal; }
 /* accordion icon turns in step with the panel */
 .faq__list summary::after { transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1); }
 .details summary::after { transition: rotate 0.26s cubic-bezier(0.4, 0, 0.2, 1); }
+/* homepage Shop All: same space to the hero photo above and the botanicals below */
+.ga-hero { padding-bottom: 36px; }
+@media (max-width: 760px) { .ga-hero { padding-bottom: 44px; } }
+.ga-hero { padding-bottom: 16px; }
+@media (max-width: 760px) { .ga-hero { padding-bottom: 24px; } }
