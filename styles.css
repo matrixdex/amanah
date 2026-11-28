@@ -997,5 +997,6 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .ga-ab .ga-ab__trio .ga-more { padding-top: var(--ab-gap) !important; }
 .ga-ab .ga-ab__cta { gap: var(--ab-gap) !important; margin-bottom: var(--ab-gap) !important; }
 
-/* ===== Health Benefits: 32px from the page title to the first product ===== */
-.doc-head:has(+ .bp-list) { padding-bottom: 32px !important; margin-bottom: 0 !important; }
+/* ===== Health Benefits: 48px from the page title to the first product, no dividers between products ===== */
+.doc-head:has(+ .bp-list) { padding-bottom: 48px !important; margin-bottom: 0 !important; }
+.bp { border-top: 0 !important; }
