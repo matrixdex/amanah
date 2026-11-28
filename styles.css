@@ -885,3 +885,7 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .ga-site-foot .foot-id .foot-logo { width: 32px; height: 32px; }
 .ga-site-foot .foot-id { gap: 10px; line-height: 1.3; }
 .foot-top { align-items: start; }
+/* home products: Shop All centred between the cards and the end of the green band */
+#products .ga-more { padding-top: 48px; }
+#products.ga-sec { padding-bottom: 72px; }
+@media (max-width: 760px) { #products .ga-more { padding-top: 30px; } #products.ga-sec { padding-bottom: 54px; } }
