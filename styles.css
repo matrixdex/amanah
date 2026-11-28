@@ -16,7 +16,7 @@
   --overlay: rgb(46 33 25 / 0.3);
   --error: #8f2f22;
   --radius: 22px;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-body: "Geist", system-ui, sans-serif;
   --font-head: var(--font-body);
   --head-weight: 400;
   --h1-spacing: -0.045em;
@@ -249,7 +249,7 @@ body.is-scrolling .grid, body.is-scrolling .hero { pointer-events: none; }
 /* min3, Gallery · Blush & Forest (semi-minimal) */
 :root { --bg: #fbf8f5; --surface: #fbf8f5; --tile: #f3e0d9; --text: #22362a; --muted: #66776b; --line: rgba(34, 54, 42, 0.13);
   --accent: #2f4b3a; --hl: #c9a24b; --hl-2: #dfbe74; --hl-rgb: 201 162 75; --on-hl: #22362a; --overlay: rgb(34 54 42 / 0.35);
-  --radius: 32px; --font-body: "Jost", system-ui, sans-serif; --font-head: "Cormorant Garamond", Georgia, serif;
+  --radius: 32px;
   --head-weight: 400; --btn-bg: #2f4b3a; --btn-text: #fbf8f5; }
 .btn, .pdp__buy .qty { border-radius: 999px; }
 
