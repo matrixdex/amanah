@@ -1000,3 +1000,28 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 /* ===== Health Benefits: 48px from the page title to the first product, no dividers between products ===== */
 .doc-head:has(+ .bp-list) { padding-bottom: 48px !important; margin-bottom: 0 !important; }
 .bp { border-top: 0 !important; }
+
+/* ===== Close buttons: a plain X in the heading's colour, on the heading's row ===== */
+.icon-close { display: inline-grid; place-items: center; width: 40px; height: 40px; margin: -8px -8px -8px 0; padding: 0; border: 0; border-radius: 999px; background: none !important; color: var(--text) !important; cursor: pointer; box-shadow: none !important; }
+.icon-close svg { width: 24px; height: 24px; }
+.icon-close:hover { color: var(--teal) !important; }
+.drawer__head h2 { font-size: max(16px, 1.6rem) !important; font-weight: 500; letter-spacing: -0.025em; color: var(--text); }
+.modal__close.icon-close { position: absolute; top: var(--modal-x-top, 40px); right: var(--modal-x-right, 32px); margin: 0; z-index: 2; }
+
+/* ===== Phone menu: logo as in the header, plain X, cart under FAQ in the header's style ===== */
+.menu__logo { font-weight: 600 !important; letter-spacing: -0.04em !important; font-size: max(16px, 1.15rem) !important; gap: 0.4em !important; }
+.menu__logo img { width: 1.4em !important; height: 1.4em !important; }
+.menu__close { background: none !important; box-shadow: none !important; }
+.menu__links .menu__cart { align-self: center; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; margin-top: 28px; padding: 8px 8px 8px 16px; border: 0; border-radius: 999px; background: var(--text); color: #fff; font-family: var(--font-body); font-size: 16px; line-height: 1; letter-spacing: 0; }
+.menu__links .menu__cart .cart-badge, .menu__links .menu__cart .cart-badge.is-empty { display: inline-flex; margin: 0; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--teal); color: #fff; font-size: 16px; vertical-align: baseline; }
+@media (min-width: 761px) { .menu__links .menu__cart { align-self: flex-start; } }
+
+/* ===== Phone hero: title, photo, then Shop All (wide screens unchanged) ===== */
+@media (max-width: 760px) {
+  .ga-hero { display: flex; flex-direction: column; align-items: center; }
+  .ga-hero h1 { order: 1; margin-bottom: 39px !important; }
+  .ga-hero .ga-circle { order: 2; margin-bottom: 39px !important; }
+  .ga-hero .ga-hero__cta { order: 3; margin-bottom: 0 !important; }
+}
+.modal { --modal-x-top: 64px; --modal-x-right: 32px; }
+@media (max-width: 760px) { .modal { --modal-x-top: 32px; --modal-x-right: 12px; } }
