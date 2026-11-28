@@ -969,3 +969,20 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .menu__cart .cart-badge { margin-left: 6px; vertical-align: middle; }
 .cart-badge.is-bumped { animation: bag-bump 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .cart-badge.is-bumped { animation: none; } }
+
+/* ===== Header: floating pill from web_5 ===== */
+.be-nav { position: sticky; top: 12px; z-index: 30; display: flex; justify-content: center; padding: 0 16px; margin: 12px 0 0; }
+.be-pill { display: flex; align-items: center; gap: 28px; background: color-mix(in srgb, #fff 74%, transparent); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid var(--line); border-radius: 999px; padding: 8px 8px 8px 22px; box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.3); transition: box-shadow 0.3s; }
+@media (prefers-reduced-transparency: reduce) { .be-pill { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.be-nav.is-scrolled .be-pill { box-shadow: 0 14px 40px -16px rgb(0 0 0 / 0.35); }
+.be-logo { display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-head); font-weight: 600; font-size: max(16px, 1.15rem); letter-spacing: -0.04em; color: var(--text); }
+.be-logo .brand-logo { display: block; flex: none; width: 1.4em; height: 1.4em; }
+.be-links { display: flex; gap: 22px; font-size: 16px; }
+.be-links a { color: var(--muted); transition: color 0.2s; }
+.be-links a:hover, .be-links a[aria-current="page"] { color: var(--text); }
+.be-bag { display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1; border: 0; cursor: pointer; background: var(--text); color: #fff; border-radius: 999px; padding: 8px 8px 8px 16px; font-size: 16px; transition: background 0.3s; box-shadow: none; }
+.be-bag:hover { background: var(--teal-dark); }
+.be-bag .cart-badge, .be-bag .cart-badge.is-empty { display: inline-flex; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--teal); color: #fff; font-size: 16px; }
+.be-bag:hover .cart-badge { background: var(--teal); }
+.be-pill .menu-btn { width: 38px; height: 38px; margin: 0; }
+@media (max-width: 760px) { .be-links { display: none; } .be-pill { gap: 14px; } }
