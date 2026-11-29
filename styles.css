@@ -1118,3 +1118,6 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .herb-photo { display: block; width: 140px; max-width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; border-radius: 999px 999px 18px 18px; margin-bottom: 14px; background-color: var(--garden-soft, #eef1e4); }
 .herb-photo--drawn { background-repeat: no-repeat; background-position: center 60%; background-size: 46%; }
 @media (max-width: 760px) { .herb-photo { width: 128px; } }
+
+/* ===== Home: motif centred between the botanicals and the statement (48px each side; the botanicals add 20px of their own) ===== */
+.home .ga-about { padding-top: 28px !important; }
