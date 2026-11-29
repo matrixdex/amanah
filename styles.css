@@ -1125,7 +1125,14 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 /* ===== Product cards: thin label-crimson border around the white text panel only (not the photo) ===== */
 .ga-track .card__info, .ga-track--all .card__info { flex: 1 1 auto; border: 1.5px solid var(--crimson); border-radius: 0 0 22px 22px; }
 /* the text panel sits inside .card__view: let it stretch to the bottom of equal-height cards so the border meets the card's corners */
-.ga-track .card__view, .ga-track--all .card__view { flex: 1 1 auto; display: flex; flex-direction: column; }
+.ga-track .card > .card__view, .ga-track--all .card > .card__view { flex: 1 1 auto; display: flex; flex-direction: column; }
 
 /* ===== FAQ accordions: + and its open-state cross in the label crimson ===== */
 .faq__list summary::after { color: var(--crimson) !important; }
+/* the card no longer clips its edges (that shaved the border's sides); the photo rounds its own top corners instead */
+.ga-track .card, .ga-track--all .card { overflow: visible !important; }
+.ga-track .card__media, .ga-track--all .card__media { border-radius: 22px 22px 0 0 !important; }
+.ga-track .card__info, .ga-track--all .card__info { border-width: 2px !important; }
+/* the card's text area is a <button>: some browsers (Safari, Firefox) size buttons to their content, so force it, and the bordered panel, to the card's full width */
+.ga-track .card > .card__view, .ga-track--all .card > .card__view { width: 100%; align-self: stretch; margin: 0; padding: 0; border: 0; box-sizing: border-box; text-align: left; }
+.ga-track .card__info, .ga-track--all .card__info { width: 100%; box-sizing: border-box; align-self: stretch; }
