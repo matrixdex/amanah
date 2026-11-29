@@ -459,7 +459,9 @@ function boot() {
       offers: { "@type": "Offer", priceCurrency: "GBP", price: p.price.toFixed(2), availability: "https://schema.org/InStock" } });
     document.head.appendChild(ld);
     let qty = 1;
-    const details = [["Ingredients", p.ingredients], ["Directions for Use", p.directions], ["Warnings", p.warnings], ["Storage", p.storage]].filter((r) => r[1]);
+    const nutrition = p.nutrition && Array.isArray(p.nutrition.rows) && p.nutrition.rows.length
+      ? `<table class="nutri"><thead><tr><th scope="col">Typical values</th><th scope="col">Per ${esc(p.nutrition.per || "100g")}</th></tr></thead><tbody>${p.nutrition.rows.map(([k, v]) => `<tr${/^of which/i.test(k) ? ' class="nutri__sub"' : ""}><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>` : "";
+    const details = [["Ingredients", p.ingredients], ["Directions for Use", p.directions], ["Nutritional Information", nutrition, true], ["Warnings", p.warnings], ["Storage", p.storage]].filter((r) => r[1]);
     host.innerHTML = `
       <nav class="crumbs" aria-label="Breadcrumb"><a href="shop.html">Shop</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
       <div class="pdp pdp--page">
@@ -468,13 +470,14 @@ function boot() {
           <h1>${esc(p.name)}</h1>
           ${/\d/.test(p.size || "") ? `<p class="pdp__sub">${esc(p.size)}</p>` : ""}
           <p class="pdp__price">${fmt(p.price)}</p>
+          ${p.tagline ? `<p class="pdp__tagline">${esc(p.tagline)}</p>` : ""}
           <p class="pdp__desc">${esc(p.desc)}</p>
           <div class="pdp__buy">
             <div class="qty"><button data-q="-1" aria-label="Decrease quantity">−</button><span id="pdpQty">1</span><button data-q="1" aria-label="Increase quantity">+</button></div>
             <button class="btn" id="pdpAdd">Add to cart</button>
           </div>
           <div class="benefits" aria-label="Health benefits"><ul>${(p.benefits || []).map((b) => `<li><strong>${esc(b.title)}</strong><span>${esc(b.text)}</span></li>`).join("")}</ul></div>
-          <div class="details">${details.map(([k, v]) => `<details><summary>${k}</summary><p>${(Array.isArray(v) ? v : [v]).map(esc).join("<br>")}</p></details>`).join("")}</div>
+          <div class="details">${details.map(([k, v, raw]) => `<details><summary>${k}</summary>${raw ? `<div class="details__body">${v}</div>` : `<p>${(Array.isArray(v) ? v : [v]).map(esc).join("<br>")}</p>`}</details>`).join("")}</div>
         </div>
       </div>`;
     $$("[data-q]", host).forEach((b) => b.addEventListener("click", () => {

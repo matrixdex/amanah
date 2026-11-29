@@ -1102,3 +1102,14 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .home .ga-garden { padding-top: 72px !important; }
 @media (max-width: 760px) { .home .ga-garden { padding-top: 44px !important; } }
 @media (max-width: 760px) { .photo-hero__act { width: auto; } .photo-hero .photo-hero__cta { width: auto; font-size: 20px; } }
+
+/* ===== Product page: tagline and nutrition table ===== */
+.pdp__tagline { margin: 0 0 10px; color: var(--crimson); font-weight: 500; font-size: 16px; }
+.details .details__body { padding: 0 0 20px; }
+.nutri { width: 100%; max-width: 420px; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.nutri th, .nutri td { padding: 7px 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--line); }
+.nutri thead th { color: var(--text); font-weight: 500; }
+.nutri td, .nutri thead th:last-child { text-align: right; }
+.nutri tbody th { color: var(--text); }
+.nutri .nutri__sub th { padding-left: 16px; color: var(--muted); font-style: italic; }
+.nutri tr:last-child th, .nutri tr:last-child td { border-bottom: 0; }

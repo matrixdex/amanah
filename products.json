@@ -78,9 +78,47 @@
       "category": "nutrition",
       "price": 55.0,
       "size": "1kg",
+      "tagline": "Handcrafted Superfood of Ancient India",
       "description": "A wholesome, nutrient-rich muesli of oats, nuts, seeds, and dried fruit, designed to start your day with steady energy. Soak overnight and enjoy with yogurt, milk, or your favourite toppings.",
-      "ingredients": "Avena sativa, Lycium barbarum, Prunus dulcis, Linum usitatissimum, Morus alba, Vitis vinifera, Citrus sinensis, Pistacia vera, Crocus sativus, Cucurbita pepo, Helianthus annuus, Borassus flabellifer",
-      "directions": "Take 2-3 spoons of muesli, or adjust the amount to suit your appetite, and place it in a bowl. Pour boiling water over the muesli until it is submerged halfway. Let it soak for 6-8 hours to soften and enhance its texture. Once ready, mix with yogurt, milk, or a lactose-free alternative and add fresh fruit, honey, or your favourite toppings.",
+      "ingredients": "Oats, almonds, diced pistachios, green raisins, sunflower, golden orange peel, saffron. Contains gluten and nuts.",
+      "directions": "Add a scoop of mewa-mix (one heaped tablespoon) to one cup of tea. Can also be served with ice cream or milk, or eaten plainly.",
+      "nutrition": {
+        "per": "100g",
+        "rows": [
+          [
+            "Energy",
+            "393 kcal"
+          ],
+          [
+            "Protein",
+            "11.9 g"
+          ],
+          [
+            "Fat",
+            "21.8 g"
+          ],
+          [
+            "Carbohydrate",
+            "41.1 g"
+          ],
+          [
+            "of which sugars",
+            "11.3 g"
+          ],
+          [
+            "Calcium",
+            "110 mg"
+          ],
+          [
+            "Iron",
+            "5.0 mg"
+          ],
+          [
+            "Zinc",
+            "100 mg"
+          ]
+        ]
+      },
       "warnings": [
         "Contains nuts.",
         "Some individuals may experience mild gastrointestinal discomfort or allergic reactions.",
