@@ -1073,3 +1073,31 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
   .ga-hero .ga-hero__cta { margin-bottom: 39px !important; }
   .ga-hero { padding-bottom: 19px !important; }
 }
+
+/* ===== Home: full-screen photo hero ("Crimson") =====
+   The product photo fills the first screen; a dark fade at the bottom carries a large cream title and the crimson Shop All. */
+.home .be-nav { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: 0; right: 0; margin: 0; }
+.photo-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: grid; align-items: end;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.photo-hero__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 45%; }
+.photo-hero__shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(0deg, rgb(14 12 10 / 0.92) 0%, rgb(14 12 10 / 0.74) 34%, rgb(14 12 10 / 0.3) 58%, rgb(14 12 10 / 0) 76%); }
+.photo-hero__inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px;
+  width: min(1320px, 100%); margin: 0 auto; padding-block: 140px clamp(40px, 6vh, 72px); }
+.photo-hero h1 { margin: 0; color: var(--cream, #fbf8f5); font-size: clamp(56px, 9.6vw, 164px); font-weight: 500; line-height: 0.95; letter-spacing: -0.045em; max-width: 9ch; text-wrap: balance; text-align: left !important; }
+.photo-hero__act { display: grid; justify-items: center; gap: 14px; }
+.photo-hero .photo-hero__cta { background: var(--crimson) !important; border-color: var(--crimson) !important; color: #fbf8f5 !important;
+  font-size: clamp(20px, 2vw, 26px); padding: 0.95em 2.3em; letter-spacing: 0.01em; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18) !important; }
+.photo-hero .photo-hero__cta:hover { background: #8a1f27 !important; border-color: #8a1f27 !important; }
+.photo-hero__note { margin: 0; color: rgb(251 248 245 / 0.88); font-size: 16px; text-align: center; }
+@media (max-width: 760px) {
+  .photo-hero__img { object-position: 50% 50%; }
+  .photo-hero__inner { flex-direction: column; align-items: flex-start; gap: 28px; padding-block: 120px 40px; }
+  .photo-hero h1 { font-size: clamp(44px, 13vw, 64px); }
+  .photo-hero__act { width: 100%; }
+  .photo-hero .photo-hero__cta { width: 100%; }
+}
+.photo-hero .photo-hero__cta { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+/* space from the hero to the flowers, as before (92px wide, 64px phones, counting the flowers' own padding) */
+.home .ga-garden { padding-top: 72px !important; }
+@media (max-width: 760px) { .home .ga-garden { padding-top: 44px !important; } }
