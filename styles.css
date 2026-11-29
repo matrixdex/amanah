@@ -1141,3 +1141,6 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 
 /* ===== Newsletter box: 1px label-crimson border (replaces the faint gold line) ===== */
 .ga-news { box-shadow: inset 0 0 0 1px var(--crimson) !important; }
+
+/* ===== Buttons and the cart count in the label crimson (every button and badge rule reads these two tokens) ===== */
+:root { --teal: var(--crimson); --teal-dark: #5a1319; }
