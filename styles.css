@@ -1138,3 +1138,6 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .ga-track .card__info, .ga-track--all .card__info { width: 100%; box-sizing: border-box; align-self: stretch; }
 /* 1px crimson border on three sides of the text panel: none along the top edge, where it meets the photo */
 .ga-track .card__info, .ga-track--all .card__info { border-width: 0 1px 1px 1px !important; }
+
+/* ===== Newsletter box: 1px label-crimson border (replaces the faint gold line) ===== */
+.ga-news { box-shadow: inset 0 0 0 1px var(--crimson) !important; }
