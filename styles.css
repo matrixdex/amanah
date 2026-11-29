@@ -1101,3 +1101,4 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 /* space from the hero to the flowers, as before (92px wide, 64px phones, counting the flowers' own padding) */
 .home .ga-garden { padding-top: 72px !important; }
 @media (max-width: 760px) { .home .ga-garden { padding-top: 44px !important; } }
+@media (max-width: 760px) { .photo-hero__act { width: auto; } .photo-hero .photo-hero__cta { width: auto; font-size: 20px; } }
