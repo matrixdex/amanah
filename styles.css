@@ -1113,3 +1113,8 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .nutri tbody th { color: var(--text); }
 .nutri .nutri__sub th { padding-left: 16px; color: var(--muted); font-style: italic; }
 .nutri tr:last-child th, .nutri tr:last-child td { border-bottom: 0; }
+
+/* ===== Home botanicals: photos in the product arch shape, all the same size ===== */
+.herb-photo { display: block; width: 140px; max-width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; border-radius: 999px 999px 18px 18px; margin-bottom: 14px; background-color: var(--garden-soft, #eef1e4); }
+.herb-photo--drawn { background-repeat: no-repeat; background-position: center 60%; background-size: 46%; }
+@media (max-width: 760px) { .herb-photo { width: 128px; } }
