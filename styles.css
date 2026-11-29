@@ -1121,3 +1121,8 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 
 /* ===== Home: motif centred between the botanicals and the statement (48px each side; the botanicals add 20px of their own) ===== */
 .home .ga-about { padding-top: 28px !important; }
+
+/* ===== Product cards: thin label-crimson border around the white text panel only (not the photo) ===== */
+.ga-track .card__info, .ga-track--all .card__info { flex: 1 1 auto; border: 1.5px solid var(--crimson); border-radius: 0 0 22px 22px; }
+/* the text panel sits inside .card__view: let it stretch to the bottom of equal-height cards so the border meets the card's corners */
+.ga-track .card__view, .ga-track--all .card__view { flex: 1 1 auto; display: flex; flex-direction: column; }
