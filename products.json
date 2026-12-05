@@ -331,7 +331,7 @@
       "price": 15.0,
       "size": "30ml",
       "description": "A blend of natural oils used to ease congestion in the nostrils.",
-      "ingredients": null,
+      "ingredients": "Sesame oil, black seed oil, mustard oil, eucalyptus oil, clove oil.",
       "directions": null,
       "warnings": [
         "Ensure you are not allergic to any of the ingredients.",
@@ -350,7 +350,7 @@
         },
         {
           "title": "Natural oils",
-          "text": "Made from a blend of natural oils."
+          "text": "Sesame, black seed, mustard, eucalyptus, and clove oils."
         },
         {
           "title": "Against animal testing",
