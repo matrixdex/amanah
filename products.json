@@ -68,6 +68,10 @@
     {
       "id": "digestive",
       "name": "Digestive"
+    },
+    {
+      "id": "respiratory",
+      "name": "Respiratory"
     }
   ],
   "products": [
@@ -316,6 +320,41 @@
         {
           "title": "Balances hormones",
           "text": "Helps with PMS, menopause symptoms, and overall hormonal health."
+        }
+      ]
+    },
+    {
+      "id": "nasal-oil",
+      "name": "Nasal Oil",
+      "subtitle": "Blend of natural oils · 30ml",
+      "category": "respiratory",
+      "price": 15.0,
+      "size": "30ml",
+      "description": "A blend of natural oils used to ease congestion in the nostrils.",
+      "ingredients": null,
+      "directions": null,
+      "warnings": [
+        "Ensure you are not allergic to any of the ingredients.",
+        "For use in the nose only. Do not swallow.",
+        "If you have any adverse reaction, stop using the oil and consult a healthcare provider.",
+        "If pregnant or breastfeeding, use with caution and consult a healthcare provider."
+      ],
+      "storage": "Store in a cool and dry place. Keep out of reach of children.",
+      "image": "assets/products/nasal-oil.jpg",
+      "imageAlt": "Amanah Health Products Nasal Oil, 30ml dropper bottle",
+      "available": true,
+      "benefits": [
+        {
+          "title": "Eases nasal congestion",
+          "text": "A blend of natural oils used to ease congestion in the nostrils."
+        },
+        {
+          "title": "Natural oils",
+          "text": "Made from a blend of natural oils."
+        },
+        {
+          "title": "Against animal testing",
+          "text": "Made in the United Kingdom without animal testing."
         }
       ]
     }
