@@ -326,10 +326,10 @@
     {
       "id": "nasal-oil",
       "name": "Nasal Oil",
-      "subtitle": "Blend of natural oils · 30ml",
+      "subtitle": "Blend of natural oils · 20ml",
       "category": "respiratory",
       "price": 15.0,
-      "size": "30ml",
+      "size": "20ml",
       "description": "A blend of natural oils used to ease congestion in the nostrils.",
       "ingredients": "Sesame oil, black seed oil, mustard oil, eucalyptus oil, and clove oil.",
       "directions": [
@@ -348,7 +348,7 @@
       ],
       "storage": "Store in a cool, dry place, away from direct sunlight.",
       "image": "assets/products/nasal-oil.jpg",
-      "imageAlt": "Amanah Health Products Nasal Oil, 30ml dropper bottle",
+      "imageAlt": "Amanah Health Products Nasal Oil, 20ml dropper bottle",
       "available": true,
       "benefits": [
         {
