@@ -331,15 +331,22 @@
       "price": 15.0,
       "size": "30ml",
       "description": "A blend of natural oils used to ease congestion in the nostrils.",
-      "ingredients": "Sesame oil, black seed oil, mustard oil, eucalyptus oil, clove oil.",
-      "directions": null,
+      "ingredients": "Sesame oil, black seed oil, mustard oil, eucalyptus oil, and clove oil.",
+      "directions": [
+        "Use twice daily, in the morning and before bedtime.",
+        "Lie comfortably on your back, keeping your mouth open and breathing gently through your mouth.",
+        "Apply two drops of oil into each nostril.",
+        "Allow a few moments for the oil to settle, then gently sniff a few times.",
+        "Massage the areas around the nostrils and cheekbones for a few minutes."
+      ],
       "warnings": [
-        "Ensure you are not allergic to any of the ingredients.",
+        "Contains sesame and mustard oils.",
+        "Do not use if you are allergic to any of the ingredients.",
         "For use in the nose only. Do not swallow.",
         "If you have any adverse reaction, stop using the oil and consult a healthcare provider.",
         "If pregnant or breastfeeding, use with caution and consult a healthcare provider."
       ],
-      "storage": "Store in a cool and dry place. Keep out of reach of children.",
+      "storage": "Store in a cool, dry place, away from direct sunlight.",
       "image": "assets/products/nasal-oil.jpg",
       "imageAlt": "Amanah Health Products Nasal Oil, 30ml dropper bottle",
       "available": true,
