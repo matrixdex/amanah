@@ -146,7 +146,7 @@ function boot() {
   }));
 
   /* ---------- Hero ---------- */
-  if ($("#heroArt")) $("#heroArt").innerHTML = '<img src="assets/hero.jpg" alt="The Amanah Health Products range: Overnight Breakfast Muesli, Detox Powder, Nasal Oil, Joint Support Oil, Lifestyle Oil, Bowel Ease Concept, and TGF Powder" width="1600" height="900" />';
+  if ($("#heroArt")) $("#heroArt").innerHTML = '<img src="assets/hero.jpg" alt="The Amanah Health Products range: Overnight Breakfast Muesli, Detox Powder, Shilajit, Nasal Oil, Joint Support Oil, Lifestyle Oil, Bowel Ease Concept, TGF Powder, and Anti-Ageing Cream" width="1600" height="900" />';
 
   /* ---------- Drawer ---------- */
   const drawer = $("#drawer"), overlay = $("#overlay");
