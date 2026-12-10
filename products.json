@@ -72,6 +72,14 @@
     {
       "id": "respiratory",
       "name": "Respiratory"
+    },
+    {
+      "id": "skin-care",
+      "name": "Skin care"
+    },
+    {
+      "id": "vitality",
+      "name": "Vitality"
     }
   ],
   "products": [
@@ -362,6 +370,50 @@
         {
           "title": "Against animal testing",
           "text": "Made in the United Kingdom without animal testing."
+        }
+      ]
+    },
+    {
+      "id": "shilajit",
+      "name": "Shilajit",
+      "subtitle": "An ancient remedy",
+      "category": "vitality",
+      "price": 60.0,
+      "size": "",
+      "description": "An ancient remedy for health and vitality.",
+      "ingredients": null,
+      "directions": null,
+      "warnings": null,
+      "storage": null,
+      "image": "assets/products/shilajit.jpg",
+      "imageAlt": "Amanah Health Products Dr Ali's Shilajit bottle",
+      "available": true,
+      "benefits": [
+        {
+          "title": "Supports vitality",
+          "text": "An ancient remedy for health and vitality."
+        }
+      ]
+    },
+    {
+      "id": "anti-ageing-cream",
+      "name": "Anti-Ageing Cream",
+      "subtitle": "A rejuvenating herbal formula",
+      "category": "skin-care",
+      "price": 60.0,
+      "size": "",
+      "description": "A rejuvenating herbal formula to nourish, firm, and revitalise the skin.",
+      "ingredients": null,
+      "directions": null,
+      "warnings": null,
+      "storage": null,
+      "image": "assets/products/anti-ageing-cream.jpg",
+      "imageAlt": "Amanah Health Products Dr Ali's Anti-Ageing Cream jar",
+      "available": true,
+      "benefits": [
+        {
+          "title": "Nourishes the skin",
+          "text": "A rejuvenating herbal formula to nourish, firm, and revitalise the skin."
         }
       ]
     }
