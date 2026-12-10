@@ -1193,3 +1193,5 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 /* View Product: the site's standard crimson pill button */
 .hl .hl__view { display: inline-block; margin-top: 22px; padding: 14px 30px; border: 0 !important; font: inherit; font-size: 16px; letter-spacing: 0.04em; cursor: pointer; }
 .hl .hl__view:hover { color: #fff !important; }
+/* Widescreen: product names on one line */
+@media (min-width: 1100px) { .hl__text { max-width: none; } .hl__text h3 { white-space: nowrap; } }
