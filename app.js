@@ -144,9 +144,8 @@ function boot() {
         <div class="hl__text">
           <h3>${esc(p.name)}</h3>
           <p class="hl__line">${esc(benefit(p))}</p>
-          <p class="hl__desc">${esc(p.desc || "")}</p>
           <p class="hl__price">${fmt(p.price)}</p>
-          <button class="hl__view" data-action="view">View product<span aria-hidden="true"> &rarr;</span></button>
+          <button class="ga-btn hl__view" data-action="view">View Product</button>
         </div>
       </article>`;
   }

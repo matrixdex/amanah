@@ -1190,3 +1190,6 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 
 /* the product list is much taller than the 800px placeholder that deferred rendering assumes, so draw it normally to avoid the page jumping */
 #products.ga-sec { content-visibility: visible; contain-intrinsic-size: none; }
+/* View Product: the site's standard crimson pill button */
+.hl .hl__view { display: inline-block; margin-top: 22px; padding: 14px 30px; border: 0 !important; font: inherit; font-size: 16px; letter-spacing: 0.04em; cursor: pointer; }
+.hl .hl__view:hover { color: #fff !important; }
