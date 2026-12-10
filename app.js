@@ -136,8 +136,18 @@ function boot() {
         </button>
       </article>`;
   }
+  /* Homepage: products listed top to bottom, one row each */
+  function rowHTML(p) {
+    return `
+      <article class="card hl" data-id="${p.id}">
+        <button class="hl__img" data-action="view" aria-label="View ${esc(p.name)}">${art(p)}</button>
+        <button class="hl__text" data-action="view" tabindex="-1"><h3>${esc(p.name)}</h3><p>${esc(benefit(p))}</p></button>
+        <div class="hl__end"><span class="hl__price">${fmt(p.price)}</span><button class="hl__add" data-action="add">Add to cart</button></div>
+      </article>`;
+  }
   function renderGrid(target = grid, list = PRODUCTS.filter((p) => filter === "all" || p.cat === filter)) {
-    if (target) target.innerHTML = list.map(cardHTML).join("");
+    if (!target) return;
+    target.innerHTML = list.map(target.classList.contains("home-list") ? rowHTML : cardHTML).join("");
   }
   [grid, $("#moreGrid")].filter(Boolean).forEach((g) => g.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-action]"); if (!btn) return;

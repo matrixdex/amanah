@@ -1162,3 +1162,27 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
   /* soften the photo's top and bottom edges into the blurred backdrop */
   .photo-hero__fit { box-shadow: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 88%, transparent 100%); }
 }
+
+/* ===== Home: products listed top to bottom (replaces the carousel) ===== */
+.home-list { display: grid; max-width: 960px; margin: 0 auto; border-top: 1px solid var(--line); }
+.hl { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 20px 0; border-bottom: 1px solid var(--line); cursor: default; }
+.hl__img { display: block; padding: 0; border: 0; background: none; cursor: pointer; width: 120px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; }
+.hl__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hl:hover .hl__img img { transform: scale(1.04); }
+.hl__text { min-width: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--text); font: inherit; }
+.hl__text h3 { margin: 0; font-family: var(--font-head); font-weight: 500; font-size: max(16px, 1.5rem); letter-spacing: -0.025em; line-height: 1.2; }
+.hl__text p { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.hl__text:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hl__end { display: flex; align-items: center; gap: 20px; }
+.hl__price { font-size: 18px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hl__add { padding: 11px 22px; border: 0; border-radius: 999px; background: #00626a; color: #fff; font: inherit; font-size: 16px; cursor: pointer; white-space: nowrap; transition: background 0.25s; }
+.hl__add:hover { background: #004d54; }
+.hl__add:active { scale: 0.97; }
+@media (max-width: 760px) {
+  .hl { grid-template-columns: 96px minmax(0, 1fr); gap: 6px 18px; padding: 16px 0; }
+  .hl__img { width: 96px; grid-row: span 2; align-self: start; }
+  .hl__text { align-self: end; }
+  .hl__text h3 { font-size: 20px; }
+  .hl__end { align-self: start; gap: 14px; flex-wrap: wrap; }
+  .hl__add { padding: 9px 18px; }
+}
