@@ -29,11 +29,11 @@ and put its image in `assets/products/`.
 ## Payments
 
 Stripe's embedded checkout form. Setup, keys and remaining steps are in
-[STRIPE_INTEGRATION_TODO.md](STRIPE_INTEGRATION_TODO.md).
+[payments_architecture.md](payments_architecture.md).
 
 ## To do
 
 - [ ] **Real test order.** Place one real order on amanahealth.uk with your own card and email, then refund it in Stripe. Check both order emails arrive (no `[TEST]` tag), the live webhook shows 200, and the payment description reads "Amanah order AMN-…" matching the emails.
-- [ ] **VAT.** If the company is VAT-registered, add the VAT number to the footer and legal pages, and turn on Stripe Tax (see [STRIPE_INTEGRATION_TODO.md](STRIPE_INTEGRATION_TODO.md)).
+- [ ] **VAT.** If the company is VAT-registered, add the VAT number to the footer and legal pages, and turn on Stripe Tax (see [payments_architecture.md](payments_architecture.md)).
 - [ ] **Search and sharing.** Add a description and share image (Open Graph) to every page, a `sitemap.xml` and `robots.txt`, and check the favicon, so Google results and link previews show the shop properly.
 - [ ] **Newsletter signups.** The signup form on the homepage shows "Subscribed. Thank you." but does not save the email anywhere. Connect it to a newsletter service (suggested: Brevo, EU-based, free plan) through a `/api/subscribe` Cloudflare function with double opt-in, add `BREVO_API_KEY` as a Cloudflare secret, change the message to "Check your inbox to confirm your subscription", and name the provider in the privacy policy.

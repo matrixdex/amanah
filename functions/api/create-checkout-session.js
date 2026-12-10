@@ -1,6 +1,6 @@
 // POST /api/create-checkout-session (Cloudflare Pages Function)
 // Creates a Stripe Checkout Session for the embedded payment form and returns its client secret.
-// Keys come from environment variables; see STRIPE_INTEGRATION_TODO.md.
+// Keys come from environment variables; see payments_architecture.md.
 import Stripe from "stripe";
 
 export async function onRequestPost({ request, env }) {

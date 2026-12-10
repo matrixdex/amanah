@@ -168,7 +168,7 @@ export function senderAddress(env) {
 }
 
 // App-only access token for Microsoft Graph (client credentials). The app may only send as the
-// mailbox it is scoped to in Exchange Online; see STRIPE_INTEGRATION_TODO.md.
+// mailbox it is scoped to in Exchange Online; see payments_architecture.md.
 async function graphToken(env) {
   const res = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(env.MS_TENANT_ID)}/oauth2/v2.0/token`, {
     method: "POST",

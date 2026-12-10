@@ -1,4 +1,4 @@
-# Stripe integration: remaining setup
+# Payments architecture
 
 Stripe's embedded payment form (Checkout, `ui_mode: "form"`) is wired into the shop at the repository root. (The earlier design variants are on the `designs` branch.)
 
