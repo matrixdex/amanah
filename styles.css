@@ -1196,3 +1196,6 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 @media (min-width: 1100px) { .hl__text { max-width: none; } .hl__text h3 { white-space: nowrap; } }
 /* Home products: no zoom on the product photo */
 .hl .hl__img img, .hl:hover .hl__img img { transform: none !important; }
+/* Hero byline: reuses existing sizes (section heading size; product name size on phones) */
+.photo-hero__by { margin: 14px 0 0; color: var(--cream, #fbf8f5); font-size: max(16px, clamp(2.4rem, 5vw, 4rem)); font-weight: 400; line-height: 1.1; letter-spacing: -0.03em; text-align: left; }
+@media (max-width: 760px) { .photo-hero__by { font-size: clamp(28px, 3.2vw, 40px); margin-top: 10px; } }
