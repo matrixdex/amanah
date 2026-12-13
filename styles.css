@@ -1204,3 +1204,10 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .photo-hero h1 .photo-hero__by { display: inline; margin: 0 0 0 0.12em; letter-spacing: -0.03em; }
 .photo-hero h1 { max-width: none; }
 @media (min-width: 1500px) { .photo-hero__inner { width: min(1600px, 100% - 160px); } }
+/* Hero: deeper fade so the whole title stays readable over the photo */
+@media (min-width: 761px) {
+  .photo-hero__shade { background: linear-gradient(0deg, rgb(14 12 10 / 0.92) 0%, rgb(14 12 10 / 0.8) 34%, rgb(14 12 10 / 0.62) 58%, rgb(14 12 10 / 0.34) 80%, rgb(14 12 10 / 0.18) 100%); }
+}
+@media (min-width: 761px) and (max-height: 700px) {
+  .photo-hero__shade { background: linear-gradient(0deg, rgb(14 12 10 / 0.92) 0%, rgb(14 12 10 / 0.82) 34%, rgb(14 12 10 / 0.72) 58%, rgb(14 12 10 / 0.5) 80%, rgb(14 12 10 / 0.3) 100%); }
+}
