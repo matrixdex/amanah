@@ -1196,14 +1196,8 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 @media (min-width: 1100px) { .hl__text { max-width: none; } .hl__text h3 { white-space: nowrap; } }
 /* Home products: no zoom on the product photo */
 .hl .hl__img img, .hl:hover .hl__img img { transform: none !important; }
-/* Hero byline: reuses existing sizes (section heading size; product name size on phones) */
-.photo-hero__by { margin: 14px 0 0; color: var(--cream, #fbf8f5); font-size: max(16px, clamp(2.4rem, 5vw, 4rem)); font-weight: 400; line-height: 1.1; letter-spacing: -0.03em; text-align: left; }
-@media (max-width: 760px) { .photo-hero__by { font-size: clamp(28px, 3.2vw, 40px); margin-top: 10px; } }
-/* Byline sits to the right of "mind", on the title's last line */
-.photo-hero h1 .photo-hero__end { white-space: nowrap; }
-.photo-hero h1 .photo-hero__by { display: inline; margin: 0 0 0 0.12em; letter-spacing: -0.03em; }
+/* Hero title: explicit line breaks */
 .photo-hero h1 { max-width: none; }
-@media (min-width: 1500px) { .photo-hero__inner { width: min(1600px, 100% - 160px); } }
 /* Hero: deeper fade so the whole title stays readable over the photo */
 @media (min-width: 761px) {
   .photo-hero__shade { background: linear-gradient(0deg, rgb(14 12 10 / 0.92) 0%, rgb(14 12 10 / 0.8) 34%, rgb(14 12 10 / 0.62) 58%, rgb(14 12 10 / 0.34) 80%, rgb(14 12 10 / 0.18) 100%); }
