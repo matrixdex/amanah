@@ -1198,10 +1198,7 @@ body:has(.ga-404) .ga-site-foot { margin-top: 0; }
 .hl .hl__img img, .hl:hover .hl__img img { transform: none !important; }
 /* Hero title: explicit line breaks */
 .photo-hero h1 { max-width: none; }
-/* Hero: deeper fade so the whole title stays readable over the photo */
+/* Hero (larger screens): darken only behind the title, keeping it at 6:1 or better; the rest of the photo stays bright */
 @media (min-width: 761px) {
-  .photo-hero__shade { background: linear-gradient(0deg, rgb(14 12 10 / 0.92) 0%, rgb(14 12 10 / 0.8) 34%, rgb(14 12 10 / 0.62) 58%, rgb(14 12 10 / 0.34) 80%, rgb(14 12 10 / 0.18) 100%); }
-}
-@media (min-width: 761px) and (max-height: 700px) {
-  .photo-hero__shade { background: linear-gradient(0deg, rgb(14 12 10 / 0.92) 0%, rgb(14 12 10 / 0.82) 34%, rgb(14 12 10 / 0.72) 58%, rgb(14 12 10 / 0.5) 80%, rgb(14 12 10 / 0.3) 100%); }
+  .photo-hero__shade { background: linear-gradient(90deg, rgb(14 12 10 / 0.56) 0%, rgb(14 12 10 / 0.42) 35%, rgb(14 12 10 / 0) 62%), linear-gradient(0deg, rgb(14 12 10 / 0.92) 0%, rgb(14 12 10 / 0.74) 34%, rgb(14 12 10 / 0.3) 58%, rgb(14 12 10 / 0) 76%); }
 }
